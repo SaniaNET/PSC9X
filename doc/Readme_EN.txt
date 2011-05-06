@@ -8,11 +8,9 @@ For usage of the given utility it is necessary installed FSX SDK, or, at least, 
 
 Restrictions of the given version:
 ----------------------------------
-- are supported only FS9 photoscenery tiles with 256x256 resolution;
 - are supported only MSFS BMP-tiles with DXT1, DXT3, DXT5 compression;
 - only summer photoscenery textures are supported (*Su.bmp);
 - not all exceptional situations are processed;
-- are supported output tiles in the LOD size from 13 (the size input tiles) to 8.
 
 Lacks:
 ------

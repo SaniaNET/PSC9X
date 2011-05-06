@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>380</width>
+    <width>450</width>
     <height>320</height>
    </rect>
   </property>
@@ -58,22 +58,22 @@
        </widget>
       </item>
       <item row="2" column="0">
-       <widget class="QLabel" name="bglLodLabel">
+       <widget class="QLabel" name="bglQmidLevelLabel">
         <property name="text">
-         <string>BGL LOD:</string>
+         <string>BGL file QMID (LOD+2) level:</string>
         </property>
        </widget>
       </item>
       <item row="2" column="1" colspan="2">
-       <widget class="QSpinBox" name="bglLodSpinBox">
+       <widget class="QSpinBox" name="bglQmidLevelSpinBox">
         <property name="minimum">
-         <number>0</number>
+         <number>2</number>
         </property>
         <property name="maximum">
-         <number>13</number>
+         <number>15</number>
         </property>
         <property name="value">
-         <number>8</number>
+         <number>10</number>
         </property>
        </widget>
       </item>
@@ -86,7 +86,7 @@
          <number>100</number>
         </property>
         <property name="value">
-         <number>95</number>
+         <number>90</number>
         </property>
        </widget>
       </item>
@@ -138,7 +138,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>380</width>
+     <width>450</width>
      <height>21</height>
     </rect>
    </property>

@@ -25,8 +25,8 @@ public:
     void setSourceFolder(QString sourceFolder);
     QString getDestinationFolder();
     void setDestinationFolder(QString destinationFolder);
-    int getBglLod();
-    void setBglLod(int bglLod);
+    int getBglQmidLevel();
+    void setBglQmidLevel(int bglQmidLevel);
     int getCompressionQuality();
     void setCompressionQuality(int compressionQuality);
     bool getSingleDestinationImage();
@@ -37,6 +37,8 @@ public:
     void setPassBrokenTiles(bool passBrokenTiles);
     bool getVerticalMirrorSourceTiles();
     void setVerticalMirrorSourceTiles(bool verticalMirrorSourceTiles);
+    int getImageMaxSizeMultiplicity();
+    void setImageMaxSizeMultiplicity(int imageMaxSizeMultiplicity);
 
     int getProgressBarValue();
 
@@ -77,6 +79,7 @@ private:
     bool m_passCompletelyTransparentTiles;
     bool m_passBrokenTiles;
     bool m_verticalMirrorSourceTiles;
+    int m_imageMaxSizeMultiplicity;
 
     QApplication* m_app;
     S_FlightSimulatorTileMap m_srcTilesMap;

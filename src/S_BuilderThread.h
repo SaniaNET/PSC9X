@@ -30,12 +30,13 @@ private:
 
     QString m_sourceFolder;
     QString m_destinationFolder;
-    int m_bglLod;
+    int m_bglQmidLevel;
     int m_compressionQuality;
     bool m_singleDestinationImage;
     bool m_passCompletelyTransparentTiles;
     bool m_passBrokenTiles;
     bool m_verticalMirrorSourceTiles;
+    int m_imageMaxSizeMultiplicity;
 
     quint64 m_totalTilesCount;
     quint64 m_currentTilesCount;

@@ -16,12 +16,13 @@ S_BuilderThread::S_BuilderThread(QObject* parent, S_FlightSimulatorTileMap* srcT
     m_destinationFolder = mainForm->getDestinationFolder().trimmed();
     if(m_destinationFolder.right(1) != QDir::separator())
         m_destinationFolder += QDir::separator();
-    m_bglLod = mainForm->getBglLod();
+    m_bglQmidLevel = mainForm->getBglQmidLevel();
     m_compressionQuality = mainForm->getCompressionQuality();
     m_singleDestinationImage = mainForm->getSingleDestinationImage();
     m_passCompletelyTransparentTiles = mainForm->getPassCompletelyTransparentTiles();
     m_passBrokenTiles = mainForm->getPassBrokenTiles();
     m_verticalMirrorSourceTiles = mainForm->getVerticalMirrorSourceTiles();
+    m_imageMaxSizeMultiplicity = mainForm->getImageMaxSizeMultiplicity();
 
     m_mainFormMutex = mainForm->getMainFormMutex();
     m_breakConversionPointer = mainForm->getBreakConversionPointer();
@@ -75,7 +76,7 @@ void S_BuilderThread::run()
     }
 
     // 2. Build tiles tree
-    int bglLodTileNameLength = m_bglLod + 2;
+    int bglLodTileNameLength = m_bglQmidLevel;
     foreach(S_FlightSimulatorTile *tile, *m_srcTilesMap)
     {
         QString lodTileName = tile->getTileName().left(bglLodTileNameLength);
@@ -128,7 +129,7 @@ void S_BuilderThread::run()
         if(breakConversion())
             break;
 
-        if(tile->saveDestinationTile(this, m_destinationFolder, m_compressionQuality, m_singleDestinationImage, m_passCompletelyTransparentTiles, m_passBrokenTiles))
+        if(tile->saveDestinationTile(this, m_destinationFolder, m_compressionQuality, m_singleDestinationImage, m_passCompletelyTransparentTiles, m_passBrokenTiles, (256 << m_imageMaxSizeMultiplicity)))
         {
             emit appendLogText(tr("Tile \"%1\" saved.").arg(tile->getTileName()));
         }

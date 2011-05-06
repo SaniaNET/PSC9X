@@ -19,6 +19,7 @@ S_FormMain::S_FormMain(QApplication* app, QWidget *parent) :
     m_passBrokenTiles = true;
     m_singleDestinationImage = false;
     m_verticalMirrorSourceTiles = false;
+    m_imageMaxSizeMultiplicity = 5;
 
     applicationSettings(false);
     m_builderThread = NULL;
@@ -57,11 +58,11 @@ void S_FormMain::applicationSettings(bool write)
     else if(settings.contains(settingsKey))
         setDestinationFolder(settings.value(settingsKey).toString());
 
-    settingsKey = "BGLLOD";
+    settingsKey = "BglQMIDLevel";
     if(write)
-        settings.setValue(settingsKey, getBglLod());
+        settings.setValue(settingsKey, getBglQmidLevel());
     else if(settings.contains(settingsKey))
-        setBglLod(settings.value(settingsKey).toInt());
+        setBglQmidLevel(settings.value(settingsKey).toInt());
 
     settingsKey = "CompressionQuality";
     if(write)
@@ -93,6 +94,12 @@ void S_FormMain::applicationSettings(bool write)
     else if(settings.contains(settingsKey))
         setVerticalMirrorSourceTiles(settings.value(settingsKey).toBool());
 
+    settingsKey = "ImageMaxSizeMultiplicity";
+    if(write)
+        settings.setValue(settingsKey, getImageMaxSizeMultiplicity());
+    else if(settings.contains(settingsKey))
+        setImageMaxSizeMultiplicity(settings.value(settingsKey).toInt());
+
     if(write)
         settings.sync();
 }
@@ -121,15 +128,15 @@ void S_FormMain::setDestinationFolder(QString destinationFolder)
         ui->destinationFolderLineEdit->setText(destinationFolder);
 }
 
-int S_FormMain::getBglLod()
+int S_FormMain::getBglQmidLevel()
 {
-    return ui->bglLodSpinBox->value();
+    return ui->bglQmidLevelSpinBox->value();
 }
 
-void S_FormMain::setBglLod(int bglLod)
+void S_FormMain::setBglQmidLevel(int bglQmidLevel)
 {
-    if(getBglLod() != bglLod)
-        ui->bglLodSpinBox->setValue(bglLod);
+    if(getBglQmidLevel() != bglQmidLevel)
+        ui->bglQmidLevelSpinBox->setValue(bglQmidLevel);
 }
 
 int S_FormMain::getCompressionQuality()
@@ -185,6 +192,17 @@ void S_FormMain::setVerticalMirrorSourceTiles(bool verticalMirrorSourceTiles)
 {
     if(getVerticalMirrorSourceTiles() != verticalMirrorSourceTiles)
         m_verticalMirrorSourceTiles = verticalMirrorSourceTiles;
+}
+
+int S_FormMain::getImageMaxSizeMultiplicity()
+{
+    return m_imageMaxSizeMultiplicity;
+}
+
+void S_FormMain::setImageMaxSizeMultiplicity(int imageMaxSizeMultiplicity)
+{
+    if(getImageMaxSizeMultiplicity() != imageMaxSizeMultiplicity)
+        m_imageMaxSizeMultiplicity = imageMaxSizeMultiplicity;
 }
 
 //

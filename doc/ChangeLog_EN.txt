@@ -1,0 +1,10 @@
+PSC9X - Photo Scenery Converter FS9 to FSX
+==========================================
+
+Version 0.06
+- Added support of source tiles with resolution exceeding 256x256
+- Changed unit of measure of the size of output BGL-files from LOD to QMID Level (QMID = LOD + 2)
+- Added possibility of saving of output tiles of any level
+
+Version 0.05
+- First public release

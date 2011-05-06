@@ -5,6 +5,7 @@
 #include <QString>
 #include <QImage>
 #include <QDataStream>
+#include "S_Image.h"
 
 class S_FlightSimulatorBMPReader : public QObject
 {
@@ -26,7 +27,7 @@ public:
     QString getErrorMessage();
     bool isImageOpaque();
     bool isImageTransparent();
-    QImage getImage();
+    S_Image getImage();
     ImageFormat getImageFormat();
 
 private:
@@ -39,8 +40,8 @@ private:
     QString m_fileName;
     QImage m_image;
     QString m_errorMessage;
-    bool m_imageOpaque;
-    bool m_imageTransparent;
+    bool m_imageIsOpaque;
+    bool m_imageIsTransparent;
     ImageFormat m_imageFormat;
 };
 

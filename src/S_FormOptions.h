@@ -18,13 +18,14 @@ public:
 private:
     Ui::S_FormOptions *ui;
 
-    bool m_singleDestinationImage;
-    bool m_passCompletelyTransparentTiles;
-    bool m_passBrokenTiles;
-    bool m_verticalMirrorSourceTiles;
+    int m_imageMaxSizeMultiplicity;
+    void showImageMaxSize();
 
 public slots:
     void accept();
+private slots:
+    void on_imageMaxSizeMultiplicityMinusToolButton_clicked();
+    void on_imageMaxSizeMultiplicityPlusToolButton_clicked();
 };
 
 #endif // S_FORMOPTIONS_H

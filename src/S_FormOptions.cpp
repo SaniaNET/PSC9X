@@ -14,6 +14,9 @@ S_FormOptions::S_FormOptions(QWidget *parent) :
     ui->passBrokenTilesCheckBox->setChecked(formMain->getPassBrokenTiles());
     ui->singleDestinationImageCheckBox->setChecked(formMain->getSingleDestinationImage());
     ui->verticalMirrorSourceTilesCheckBox->setChecked(formMain->getVerticalMirrorSourceTiles());
+
+    m_imageMaxSizeMultiplicity = formMain->getImageMaxSizeMultiplicity();
+    showImageMaxSize();
 }
 
 S_FormOptions::~S_FormOptions()
@@ -29,5 +32,31 @@ void S_FormOptions::accept()
     formMain->setSingleDestinationImage(ui->singleDestinationImageCheckBox->isChecked());
     formMain->setVerticalMirrorSourceTiles(ui->verticalMirrorSourceTilesCheckBox->isChecked());
 
+    formMain->setImageMaxSizeMultiplicity(m_imageMaxSizeMultiplicity);
+
     QDialog::accept();
+}
+
+void S_FormOptions::on_imageMaxSizeMultiplicityMinusToolButton_clicked()
+{
+    if(m_imageMaxSizeMultiplicity > 0)
+    {
+        m_imageMaxSizeMultiplicity--;
+        showImageMaxSize();
+    }
+}
+
+void S_FormOptions::on_imageMaxSizeMultiplicityPlusToolButton_clicked()
+{
+    if(m_imageMaxSizeMultiplicity < 22)
+    {
+        m_imageMaxSizeMultiplicity++;
+        showImageMaxSize();
+    }
+}
+
+void S_FormOptions::showImageMaxSize()
+{
+    int imageMaxSize = (256 << m_imageMaxSizeMultiplicity);
+    ui->imageMaxSizeMultiplicityLabel->setText(QString::number(imageMaxSize) + "x" + QString::number(imageMaxSize));
 }

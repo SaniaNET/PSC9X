@@ -5,6 +5,7 @@
 #include <QString>
 #include <QMap>
 #include <QImage>
+#include "S_Image.h"
 
 class S_FlightSimulatorTile;
 
@@ -15,11 +16,15 @@ typedef QMap<QString, S_FlightSimulatorTile*> S_FlightSimulatorTileMap;
 struct S_TileDescription
 {
     QString tileName;
+    int imageSizeMultiplicity;
+    bool imageIsOpaque;
     double ulxMap;
     double ulyMap;
 };
 
-typedef QMap<QString, S_TileDescription*> S_TileDescriptionMap;
+typedef QMap<QString, S_TileDescription> S_TileDescriptionMap;
+
+typedef QMap<int, S_TileDescriptionMap> S_TileDescriptionMapMap;
 
 //
 
@@ -36,9 +41,9 @@ public:
     QString getTileName();
     QString getFileName();
 
-    bool saveDestinationTile(S_BuilderThread* builderThread, QString destinationFolder, int compressionQuality, bool singleDestinationImage, bool passCompletelyTransparentTiles, bool passBrokenTiles);
-    QImage getImage(S_BuilderThread* builderThread, QString destinationTileFolder, bool singleDestinationImage, bool passCompletelyTransparentTiles, bool passBrokenTiles, S_TileDescriptionMap* destinationImages);
-    void saveImage(S_BuilderThread* builderThread, QString destinationTileFolder, QImage image, S_TileDescriptionMap* destinationImages);
+    bool saveDestinationTile(S_BuilderThread* builderThread, QString destinationFolder, int compressionQuality, bool singleDestinationImage, bool passCompletelyTransparentTiles, bool passBrokenTiles, int imageMaxSize);
+    S_Image getImage(S_BuilderThread* builderThread, QString destinationTileFolder, bool singleDestinationImage, bool passCompletelyTransparentTiles, bool passBrokenTiles, int imageMaxSize, S_TileDescriptionMapMap& destinationImagesMap);
+    void saveImage(S_BuilderThread* builderThread, QString destinationTileFolder, S_Image image, S_TileDescriptionMapMap& destinationImagesMap);
 
     S_FlightSimulatorTileMap childTiles;
 
@@ -48,11 +53,10 @@ public slots:
 
 private:
     void calculateCoordinates();
-    void deleteDestinationImages(S_TileDescriptionMap* destinationImages);
 
     QString m_tileName;
     int m_tileNameLength;
-    int m_lod;
+    int m_qmidLevel;
     double m_lonLeft;
     double m_lonRight;
     double m_latDown;

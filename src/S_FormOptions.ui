@@ -43,6 +43,56 @@
     </widget>
    </item>
    <item>
+    <layout class="QHBoxLayout" name="imageMaxSizeLayout">
+     <item>
+      <widget class="QLabel" name="imageMaxSizeLabel">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="text">
+        <string>Image maximum size:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="imageMaxSizeMultiplicityMinusToolButton">
+       <property name="minimumSize">
+        <size>
+         <width>19</width>
+         <height>19</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>-</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="imageMaxSizeMultiplicityLabel">
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="imageMaxSizeMultiplicityPlusToolButton">
+       <property name="minimumSize">
+        <size>
+         <width>19</width>
+         <height>19</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>+</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
     <spacer name="verticalSpacer">
      <property name="orientation">
       <enum>Qt::Vertical</enum>

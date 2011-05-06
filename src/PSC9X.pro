@@ -17,7 +17,8 @@ SOURCES += main.cpp\
     S_FormAbout.cpp \
     S_FormMain.cpp \
     S_FormOptions.cpp \
-    S_FormAboutSquish.cpp
+    S_FormAboutSquish.cpp \
+    S_Image.cpp
 
 HEADERS  += \
     S_FlightSimulatorBMPReader.h \
@@ -26,7 +27,8 @@ HEADERS  += \
     S_FormAbout.h \
     S_FormMain.h \
     S_FormOptions.h \
-    S_FormAboutSquish.h
+    S_FormAboutSquish.h \
+    S_Image.h
 
 FORMS    += \
     S_FormAbout.ui \

@@ -5,13 +5,14 @@
 #include "S_FlightSimulatorBMPReader.h"
 #include <QPainter>
 #include <QTextStream>
+//#include <QDebug>
 
 S_FlightSimulatorTile::S_FlightSimulatorTile(QString tileName, QObject *parent) :
     QObject(parent)
 {
     m_tileName = tileName;
     m_tileNameLength = m_tileName.length();
-    m_lod = m_tileNameLength - 2;
+    m_qmidLevel = m_tileNameLength;
     calculateCoordinates();
 }
 
@@ -25,7 +26,7 @@ S_FlightSimulatorTile::~S_FlightSimulatorTile()
 
 void S_FlightSimulatorTile::calculateCoordinates()
 {
-    if(m_lod < 0)
+    if(m_qmidLevel < 2)
     {
         m_lonLeft = 0;
         m_lonRight = 0;
@@ -95,87 +96,96 @@ QString S_FlightSimulatorTile::getFileName()
     return m_fileName;
 }
 
-bool S_FlightSimulatorTile::saveDestinationTile(S_BuilderThread* builderThread, QString destinationFolder, int compressionQuality, bool singleDestinationImage, bool passCompletelyTransparentTiles, bool passBrokenTiles)
+bool S_FlightSimulatorTile::saveDestinationTile(S_BuilderThread* builderThread, QString destinationFolder, int compressionQuality, bool singleDestinationImage, bool passCompletelyTransparentTiles, bool passBrokenTiles, int imageMaxSize)
 {
     QString sourceImagesFolderName = "Source";
 
     QString destinationTileFolder = destinationFolder + sourceImagesFolderName + QDir::separator() + m_tileName + QDir::separator();
 
-    S_TileDescriptionMap destinationImages;
+    S_TileDescriptionMapMap destinationImagesMap;
 
-    QImage image = getImage(builderThread, destinationTileFolder, singleDestinationImage, passCompletelyTransparentTiles, passBrokenTiles, &destinationImages);
+    S_Image image = getImage(builderThread, destinationTileFolder, singleDestinationImage, passCompletelyTransparentTiles, passBrokenTiles, imageMaxSize, destinationImagesMap);
     if(!image.isNull())
-        saveImage(builderThread, destinationTileFolder, image, &destinationImages);
+    {
+        saveImage(builderThread, destinationTileFolder, image, destinationImagesMap);
+    }
 
     if(builderThread->breakConversion())
-    {
-        deleteDestinationImages(&destinationImages);
         return false;
-    }
 
-    if(destinationImages.count() == 0)
-    {
-        deleteDestinationImages(&destinationImages);
+    if(destinationImagesMap.count() == 0)
         return false;
-    }
 
-    // save .inf
-    QFile infFile(destinationFolder + m_tileName + ".inf");
-    if (infFile.open(QFile::WriteOnly | QFile::Truncate | QFile::Text))
+    foreach(int imageSizeMultiplicity, destinationImagesMap.keys())
     {
-        QTextStream infFileStream(&infFile);
-        infFileStream.setCodec("Windows-1251");
+        int divider = (1 << imageSizeMultiplicity);
+        double xDim = 0.000057220458984375 / divider;
+        double yDim = 0.00004291534423828125 / divider;
 
-        bool moreThanOneImage = (destinationImages.count() > 1);
-        if(moreThanOneImage)
+        S_TileDescriptionMap& destinationImages = (destinationImagesMap[imageSizeMultiplicity]);
+
+        // save .inf's
+        QString destBaseFileName = m_tileName + "_" + QString::number(13 + imageSizeMultiplicity);
+
+        QFile infFile(destinationFolder + destBaseFileName + ".inf");
+        if (infFile.open(QFile::WriteOnly | QFile::Truncate | QFile::Text))
         {
-            infFileStream << "[Source]\n";
-            infFileStream << "Type = MultiSource\n";
-            infFileStream << "NumberOfSources = " + QString::number(destinationImages.count(), 'g', 25) << "\n";
-            infFileStream << "\n";
+            QTextStream infFileStream(&infFile);
+            infFileStream.setCodec("Windows-1251");
+
+            bool moreThanOneImage = (destinationImages.count() > 1);
+            if(moreThanOneImage)
+            {
+                infFileStream << "[Source]\n";
+                infFileStream << "Type = MultiSource\n";
+                infFileStream << "NumberOfSources = " + QString::number(destinationImages.count(), 'g', 25) << "\n";
+                infFileStream << "\n";
+            }
+            int i = 1;
+            foreach(S_TileDescription tileDescription, destinationImages)
+            {
+                infFileStream << "[Source" << (moreThanOneImage ? QString::number(i, 'g', 25) : "") << "]" << "\n";
+                infFileStream << "Type = TIFF" << "\n";
+                infFileStream << "Layer = Imagery" << "\n";
+                infFileStream << "SourceDir = \"" + destinationTileFolder + "\"" << "\n";
+                infFileStream << "SourceFile = \"" + tileDescription.tileName + ".tif\"" << "\n";
+                infFileStream << "ulxMap = " << QString::number(tileDescription.ulxMap, 'g', 25) << "\n";
+                infFileStream << "ulyMap = " << QString::number(tileDescription.ulyMap, 'g', 25) << "\n";
+                infFileStream << "xDim = " << QString::number(xDim, 'f', 18 + imageSizeMultiplicity) << "\n";
+                infFileStream << "yDim = " << QString::number(yDim, 'f', 20 + imageSizeMultiplicity) << "\n";
+                infFileStream << "Variation = All" << "\n";
+                infFileStream << "PixelIsPoint = 0" << "\n";
+                if(!tileDescription.imageIsOpaque)
+                {
+                    infFileStream << "Channel_BlendMask = 3" << "\n";
+                    infFileStream << "NullValue = ,,,,0" << "\n";
+                }
+                infFileStream << "\n";
+                i++;
+            }
+
+            infFileStream << "[Destination]" << "\n";
+            infFileStream << "DestDir = \"" << destinationFolder << "\"" << "\n";
+            infFileStream << "LOD = Auto" << "\n";
+            infFileStream << "DestBaseFileName = \"" << destBaseFileName << "\"" << "\n";
+            infFileStream << "CompressionQuality = " << QString::number(compressionQuality, 'g', 25) << "\n";
+            infFileStream.flush();
+
+            infFile.close();
         }
-        int i = 1;
-        foreach(S_TileDescription* tileDescription, destinationImages)
+        else
         {
-            infFileStream << "[Source" << (moreThanOneImage ? QString::number(i, 'g', 25) : "") << "]" << "\n";
-            infFileStream << "Type = TIFF" << "\n";
-            infFileStream << "Layer = Imagery" << "\n";
-            infFileStream << "SourceDir = \"" + destinationTileFolder + "\"" << "\n";
-            infFileStream << "SourceFile = \"" + tileDescription->tileName + ".tif\"" << "\n";
-            infFileStream << "ulxMap = " << QString::number(tileDescription->ulxMap, 'g', 25) << "\n";
-            infFileStream << "ulyMap = " << QString::number(tileDescription->ulyMap, 'g', 25) << "\n";
-            infFileStream << "xDim = 0.000057220458984375" << "\n";
-            infFileStream << "yDim = 0.00004291534423828125" << "\n";
-            infFileStream << "Variation = All" << "\n";
-            infFileStream << "PixelIsPoint = 0" << "\n";
-            infFileStream << "Channel_BlendMask = 3" << "\n";
-            infFileStream << "NullValue = ,,,,0" << "\n";
-            infFileStream << "\n";
-            i++;
+            builderThread->emitSignalAppendLogText(tr("Tile \"%1\" .inf create error.").arg(m_tileName));
         }
-
-        infFileStream << "[Destination]" << "\n";
-        infFileStream << "DestDir = \"" << destinationFolder << "\"" << "\n";
-        infFileStream << "LOD = Auto" << "\n";
-        infFileStream << "DestBaseFileName = \"" << m_tileName << "\"" << "\n";
-        infFileStream << "CompressionQuality = " << QString::number(compressionQuality, 'g', 25) << "\n";
-        infFileStream.flush();
-
-        infFile.close();
-    }
-    else
-    {
-        builderThread->emitSignalAppendLogText(tr("Tile \"%1\" .inf create error.").arg(m_tileName));
     }
 
-    deleteDestinationImages(&destinationImages);
     return true;
 }
 
-QImage S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, QString destinationTileFolder, bool singleDestinationImage, bool passCompletelyTransparentTiles, bool passBrokenTiles, S_TileDescriptionMap* destinationImages)
+S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, QString destinationTileFolder, bool singleDestinationImage, bool passCompletelyTransparentTiles, bool passBrokenTiles, int imageMaxSize, S_TileDescriptionMapMap& destinationImagesMap)
 {
     if(builderThread->breakConversion())
-        return QImage();
+        return S_Image();
 
     // Block
     {
@@ -187,21 +197,20 @@ QImage S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, QString d
         builderThread->emitSignalProgressBarValueChanged(currentTilesCount * 100 / totalTilesCount);
     }
 
-    if(m_lod == 13)
+    if(m_qmidLevel == 15)
     {
         S_FlightSimulatorBMPReader flightSimulatorBMPReader(m_fileName);
-        QImage image;
+        S_Image image;
         bool imageCompletelyTransparent = false;
         if(flightSimulatorBMPReader.readImage())
         {
-            imageCompletelyTransparent = flightSimulatorBMPReader.isImageTransparent();
             // TODO: 32 - 24 bit convert
             image = flightSimulatorBMPReader.getImage();
-            if(image.width() != 256 || image.height() != 256)
+            imageCompletelyTransparent = image.isImageTransparent();
+            if(!image.isImageSizeMultiple())
             {
-//                builderThread->emitSignalAppendLogText(tr("BMP tile \"%1\" image dimensions not 256x256.").arg(m_tileName) + ", X:" + QString::number(m_lonLeft, 'g', 25) + ", Y:" + QString::number(m_latUp, 'g', 25));
-                builderThread->emitSignalAppendLogText(tr("BMP tile \"%1\" image dimensions not 256x256.").arg(m_tileName));
-                image = QImage();
+                builderThread->emitSignalAppendLogText(tr("BMP tile \"%1\" image dimensions is not multiple of 256x256.").arg(m_tileName) + ", X:" + QString::number(m_lonLeft, 'g', 25) + ", Y:" + QString::number(m_latUp, 'g', 25));
+                image = S_Image();
             }
         }
         else
@@ -213,23 +222,30 @@ QImage S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, QString d
         {
             if(!passBrokenTiles)
             {
-                image = QImage(256, 256, QImage::Format_ARGB32);
-                image.fill(qRgba(255, 255, 255, 255));
+                QImage tmp_image = QImage(256, 256, QImage::Format_RGB888);
+                tmp_image.fill(qRgb(255, 255, 255));
+
+                image = S_Image(tmp_image, true, false);
             }
         }
         else if(passCompletelyTransparentTiles && imageCompletelyTransparent)
         {
-            image = QImage();
+            image = S_Image();
         }
 
         return image;
     }
 
-    int imageSideSize = (256 << (13 - m_lod));
-    int imageHalfSideSize = (imageSideSize >> 1);
+    S_Image fourImages[4];
 
-    QImage fourImages[4];
-    bool allFourImagesOk = true;
+    int allFourImagesSizeMultiplicity = 0;
+    bool allFourImagesSizeMultiplicitySame = false;
+
+    int allFourImagesIsOpaque = -1;
+    bool allFourImagesIsOpaqueSame = false;
+
+    bool childImageSaved = false;
+
     for(int i = 0; i < 4; ++i)
     {
         if(builderThread->breakConversion())
@@ -238,15 +254,69 @@ QImage S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, QString d
         QString childTileName = m_tileName + QString::number(i);
         if(childTiles.contains(childTileName))
         {
-            fourImages[i] = childTiles[childTileName]->getImage(builderThread, destinationTileFolder, singleDestinationImage, passCompletelyTransparentTiles, passBrokenTiles, destinationImages);
+            fourImages[i] = childTiles[childTileName]->getImage(builderThread, destinationTileFolder, singleDestinationImage, passCompletelyTransparentTiles, passBrokenTiles, imageMaxSize, destinationImagesMap);
+            if(!fourImages[i].isNull())
+            {
+                int tmp_ImageSizeMultiplicity = fourImages[i].getImageSizeMultiplicity();
+                if(allFourImagesSizeMultiplicity == 0)
+                {
+                    allFourImagesSizeMultiplicity = tmp_ImageSizeMultiplicity;
+                    allFourImagesSizeMultiplicitySame = true;
+                }
+                else if(allFourImagesSizeMultiplicity != tmp_ImageSizeMultiplicity)
+                    allFourImagesSizeMultiplicitySame = false;
+
+                int tmp_ImageIsOpaque = (fourImages[i].isImageOpaque() ? 1 : 0);
+                if(allFourImagesIsOpaque == -1)
+                {
+                    allFourImagesIsOpaque = tmp_ImageIsOpaque;
+                    allFourImagesIsOpaqueSame = true;
+                }
+                else if(allFourImagesIsOpaque != tmp_ImageIsOpaque)
+                    allFourImagesIsOpaqueSame = false;
+            }
+            else if(fourImages[i].isImageSaved())
+            {
+                childImageSaved = true;
+            }
         }
+    }
+
+    if(builderThread->breakConversion())
+        return S_Image();
+
+    int imageSideSize = (256 << (15 - m_qmidLevel));
+    bool allFourImagesOk;
+    if(allFourImagesSizeMultiplicitySame)
+    {
+        imageSideSize <<= allFourImagesSizeMultiplicity;
+        allFourImagesOk = true;
+    }
+    else
+    {
+        allFourImagesOk = false;
+    }
+    int imageHalfSideSize = (imageSideSize >> 1);
+
+    bool imageIsOpaque = (allFourImagesIsOpaqueSame && allFourImagesIsOpaque == 1);
+
+    if(imageSideSize > imageMaxSize)
+        allFourImagesOk = false; // Save image if big
+
+    for(int i = 0; i < 4; ++i)
+    {
+        if(builderThread->breakConversion())
+            break;
 
         if(fourImages[i].isNull())
         {
-            if(singleDestinationImage)
+            if(singleDestinationImage && !childImageSaved)
             {
-                fourImages[i] = QImage(imageHalfSideSize, imageHalfSideSize, QImage::Format_ARGB32);
-                fourImages[i].fill(qRgba(0, 0, 0, 0));
+                QImage tmp_image = QImage(imageHalfSideSize, imageHalfSideSize, QImage::Format_ARGB32);
+                tmp_image.fill(qRgba(0, 0, 0, 0));
+
+                fourImages[i] = S_Image(tmp_image, false, true, (allFourImagesSizeMultiplicitySame ? allFourImagesSizeMultiplicity : 0));
+                imageIsOpaque = false;
             }
             else
                 allFourImagesOk = false;
@@ -254,17 +324,17 @@ QImage S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, QString d
     }
 
     if(builderThread->breakConversion())
-        return QImage();
+        return S_Image();
 
     if(allFourImagesOk)
     {
-        QImage image(imageSideSize, imageSideSize, QImage::Format_ARGB32);
+        QImage image(imageSideSize, imageSideSize, (imageIsOpaque ? QImage::Format_RGB888 : QImage::Format_ARGB32));
         QPainter p;
 
         if(!p.begin(&image))
         {
             builderThread->emitSignalAppendLogText(tr("Tile \"%1\" begin painting error.").arg(m_tileName));
-            return QImage();
+            return S_Image();
         }
 
         for(int i = 0; i < 4; ++i)
@@ -282,15 +352,15 @@ QImage S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, QString d
             else
                 dy = imageHalfSideSize;
 
-            p.drawImage(dx, dy, fourImages[i]);
+            p.drawImage(dx, dy, fourImages[i].getImage());
 
-            fourImages[i] = QImage();
+            fourImages[i] = S_Image();
         }
 
         if(builderThread->breakConversion())
-            return QImage();
+            return S_Image();
 
-        return image;
+        return S_Image(image, imageIsOpaque, false, allFourImagesSizeMultiplicity);
     }
     else
     {
@@ -302,15 +372,15 @@ QImage S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, QString d
             if(!fourImages[i].isNull())
             {
                 QString childTileName = m_tileName + QString::number(i);
-                childTiles[childTileName]->saveImage(builderThread, destinationTileFolder, fourImages[i], destinationImages);
+                childTiles[childTileName]->saveImage(builderThread, destinationTileFolder, fourImages[i], destinationImagesMap);
             }
         }
 
-        return QImage();
+        return S_Image(true); // Tile saved
     }
 }
 
-void S_FlightSimulatorTile::saveImage(S_BuilderThread* builderThread, QString destinationTileFolder, QImage image, S_TileDescriptionMap* destinationImages)
+void S_FlightSimulatorTile::saveImage(S_BuilderThread* builderThread, QString destinationTileFolder, S_Image image, S_TileDescriptionMapMap& destinationImagesMap)
 {
     if(builderThread->breakConversion())
         return;
@@ -319,23 +389,17 @@ void S_FlightSimulatorTile::saveImage(S_BuilderThread* builderThread, QString de
     if(!dir.exists(destinationTileFolder))
         dir.mkpath(destinationTileFolder); // TODO ERR
 
-    if(image.save(destinationTileFolder + m_tileName + ".tif", "TIFF", 100))
+    if(image.getImage().save(destinationTileFolder + m_tileName + ".tif", "TIFF", 100))
     {
-        S_TileDescription* tileDescription = new S_TileDescription;
-        tileDescription->tileName = m_tileName;
-        tileDescription->ulxMap = m_lonLeft;
-        tileDescription->ulyMap = m_latUp;
+        int imageSizeMultiplicity = image.getImageSizeMultiplicity();
 
-        destinationImages->insert(m_tileName, tileDescription);
+        S_TileDescription& tileDescription = destinationImagesMap[imageSizeMultiplicity][m_tileName];
+        tileDescription.tileName = m_tileName;
+        tileDescription.ulxMap = m_lonLeft;
+        tileDescription.ulyMap = m_latUp;
+        tileDescription.imageSizeMultiplicity = imageSizeMultiplicity;
+        tileDescription.imageIsOpaque = image.isImageOpaque();
     }
     else
         builderThread->emitSignalAppendLogText(tr("Tile \"%1\" save error.").arg(m_tileName));
-}
-
-void S_FlightSimulatorTile::deleteDestinationImages(S_TileDescriptionMap* destinationImages)
-{
-    foreach(S_TileDescription* tileDescription, *destinationImages)
-        delete tileDescription;
-
-    destinationImages->clear();
 }

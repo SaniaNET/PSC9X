@@ -4,27 +4,27 @@
 <context>
     <name>S_BuilderThread</name>
     <message>
-        <location filename="S_BuilderThread.cpp" line="39"/>
+        <location filename="S_BuilderThread.cpp" line="40"/>
         <source>Step 1 of 2. Source folder scanning...</source>
         <translation type="unfinished">Шаг 1 из 2. Сканирование каталога исходников...</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="124"/>
+        <location filename="S_BuilderThread.cpp" line="125"/>
         <source>Step 2 of 2. Build images...</source>
-        <translation type="unfinished">Шаг 1 из 2. Построение изображений...</translation>
+        <translation type="unfinished">Шаг 2 из 2. Построение изображений...</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="133"/>
+        <location filename="S_BuilderThread.cpp" line="134"/>
         <source>Tile &quot;%1&quot; saved.</source>
         <translation type="unfinished">Тайл &quot;%1&quot; сохранен.</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="143"/>
+        <location filename="S_BuilderThread.cpp" line="144"/>
         <source>Converting complete.</source>
         <translation type="unfinished">Конвертация завершена.</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="184"/>
+        <location filename="S_BuilderThread.cpp" line="185"/>
         <source>Break.</source>
         <translation type="unfinished">Прерывание.</translation>
     </message>
@@ -32,62 +32,62 @@
 <context>
     <name>S_FlightSimulatorBMPReader</name>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="97"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="100"/>
         <source>File not exists</source>
         <translation type="unfinished">Файл не существует</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="102"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="105"/>
         <source>File opening error</source>
         <translation type="unfinished">Ошибка открытия файла</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="122"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="125"/>
         <source>BMP file header reading error</source>
         <translation type="unfinished">Ошибка чтения заголовка BMP файла</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="128"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="131"/>
         <source>File is not BMP file</source>
         <translation type="unfinished">Файл не является BMP файлом</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="141"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="144"/>
         <source>BMP info header reading error</source>
         <translation type="unfinished">Ошибка чтения информационного заголовка BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="146"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="149"/>
         <source>Unsupported BMP info header size</source>
         <translation type="unfinished">Неподдерживаемый размер информационного заголовка BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="179"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="182"/>
         <source>Unsupported image compression type</source>
         <translation type="unfinished">Неподдерживаемый тип сжатия изображения</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="190"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="193"/>
         <source>BMP FSX header reading error</source>
         <translation type="unfinished">Ошибка чтения FSX заголовка BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="196"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="199"/>
         <source>Unsupported BMP format</source>
         <translation type="unfinished">Неподдерживаемый формат BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="201"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="204"/>
         <source>Unsupported BMP version</source>
         <translation type="unfinished">Неподдерживаемая версия BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="209"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="212"/>
         <source>BMP offset to the bitmap bits is incorrect</source>
         <translation type="unfinished">Некорректное смещение до битовой карты BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="217"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="220"/>
         <source>Compressed image reading error</source>
         <translation type="unfinished">Ошибка чтения сжатого изображения</translation>
     </message>
@@ -95,27 +95,27 @@
 <context>
     <name>S_FlightSimulatorTile</name>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="168"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="178"/>
         <source>Tile &quot;%1&quot; .inf create error.</source>
         <translation type="unfinished">Ошибка создания файла &quot;%1&quot; .inf для тайла.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="203"/>
-        <source>BMP tile &quot;%1&quot; image dimensions not 256x256.</source>
-        <translation type="unfinished">Размеры BMP тайла &quot;%1&quot; не 256x256.</translation>
+        <location filename="S_FlightSimulatorTile.cpp" line="212"/>
+        <source>BMP tile &quot;%1&quot; image dimensions is not multiple of 256x256.</source>
+        <translation type="unfinished">Размеры BMP тайла &quot;%1&quot; не кратны 256x256.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="209"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="218"/>
         <source>BMP tile &quot;%1&quot; read error: </source>
         <translation type="unfinished">Ошибка чтения BMP тайла &quot;%1&quot;: </translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="266"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="336"/>
         <source>Tile &quot;%1&quot; begin painting error.</source>
         <translation type="unfinished">Ошибка начала рисования тайла &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="332"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="404"/>
         <source>Tile &quot;%1&quot; save error.</source>
         <translation type="unfinished">Ошибка сохранения тайла &quot;%1&quot;.</translation>
     </message>
@@ -130,7 +130,8 @@
     </message>
     <message>
         <location filename="S_FormAbout.ui" line="20"/>
-        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.05</source>
+        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.06</source>
+        <oldsource>PSC9X - Photo Scenery Converter FS9 to FSX v0.05</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message utf8="true">
@@ -192,11 +193,6 @@ p, li { white-space: pre-wrap; }
         <location filename="S_FormMain.ui" line="56"/>
         <source>Source folder:</source>
         <translation type="unfinished">Директория исходников:</translation>
-    </message>
-    <message>
-        <location filename="S_FormMain.ui" line="63"/>
-        <source>BGL LOD:</source>
-        <translation type="unfinished">BGL LOD:</translation>
     </message>
     <message>
         <location filename="S_FormMain.ui" line="96"/>
@@ -267,27 +263,33 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished">&amp;Опции</translation>
     </message>
     <message>
+        <location filename="S_FormMain.ui" line="63"/>
+        <source>BGL file QMID (LOD+2) level:</source>
+        <oldsource>BGL QMID (LOD+2) level:</oldsource>
+        <translation type="unfinished">Уровень QMID (LOD+2) BGL-файла:</translation>
+    </message>
+    <message>
         <location filename="S_FormMain.ui" line="198"/>
         <source>Options</source>
         <translation type="unfinished">Опции</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="218"/>
+        <location filename="S_FormMain.cpp" line="238"/>
         <source>Select source folder</source>
         <translation type="unfinished">Выберите директорию исходников</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="223"/>
+        <location filename="S_FormMain.cpp" line="243"/>
         <source>Select destination folder</source>
         <translation type="unfinished">Выберите директорию назначения</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="318"/>
+        <location filename="S_FormMain.cpp" line="338"/>
         <source>Warning</source>
         <translation type="unfinished">Предупреждение</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="318"/>
+        <location filename="S_FormMain.cpp" line="338"/>
         <source>Application closing is impossible until termination of conversion process.</source>
         <translation type="unfinished">Закрытие приложения невозможно до завершения процесса преобразования.</translation>
     </message>
@@ -318,6 +320,21 @@ p, li { white-space: pre-wrap; }
         <location filename="S_FormOptions.ui" line="41"/>
         <source>Vertical mirror source tiles</source>
         <translation type="unfinished">Отразить по вертикали исходные тайлы</translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="56"/>
+        <source>Image maximum size:</source>
+        <translation type="unfinished">Максимальный размер изображения:</translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="69"/>
+        <source>-</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="89"/>
+        <source>+</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

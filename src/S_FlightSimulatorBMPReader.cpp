@@ -1,6 +1,7 @@
 #include "S_FlightSimulatorBMPReader.h"
 #include <QFile>
 #include <squish.h>
+//#include <QDebug>
 
 #define S_MAKE_WORD(A, B) (A | (B << 8))
 #define S_MAKE_DWORD(A, B, C, D) (A | (B << 8) | (C << 16) | (D << 24))
@@ -87,6 +88,8 @@ void S_FlightSimulatorBMPReader::setNullImage()
 {
     m_image = QImage();
     m_imageFormat = ImageFormat_Invalid;
+    m_imageIsOpaque = false;
+    m_imageIsTransparent = false;
 }
 
 bool S_FlightSimulatorBMPReader::startRead()
@@ -234,8 +237,8 @@ bool S_FlightSimulatorBMPReader::continueRead(QDataStream& bmp_file_stream)
     quint32 height_minus_1 = height - 1;
 
     m_image = QImage(width, height, QImage::Format_ARGB32);
-    m_imageOpaque = true;
-    m_imageTransparent = true;
+    m_imageIsOpaque = true;
+    m_imageIsTransparent = true;
 
     for(quint32 x = 0; x < width; ++x)
         for(quint32 y = 0; y < height; ++y)
@@ -244,45 +247,34 @@ bool S_FlightSimulatorBMPReader::continueRead(QDataStream& bmp_file_stream)
             uchar alpha_value = data[pixel_offset + 3];
             m_image.setPixel(x, (vertical_mirror ? height_minus_1 - y : y ), qRgba(data[pixel_offset], data[pixel_offset + 1], data[pixel_offset + 2], alpha_value));
 
-            if(m_imageOpaque && alpha_value != 0xff)
-                m_imageOpaque = false;
+            if(m_imageIsOpaque && alpha_value != 0xff)
+                m_imageIsOpaque = false;
 
-            if(m_imageTransparent && alpha_value != 0x00)
-                m_imageTransparent = false;
+            if(m_imageIsTransparent && alpha_value != 0x00)
+                m_imageIsTransparent = false;
         }
 
     delete data;
     return true;
 }
 
-QImage S_FlightSimulatorBMPReader::getImage()
+S_Image S_FlightSimulatorBMPReader::getImage()
 {
-    return m_image;
+//    qDebug() << "Tile: " << m_fileName << " - " << QString::number(m_imageIsOpaque);
+    return S_Image(m_image, m_imageIsOpaque, m_imageIsTransparent);
 }
 
 bool S_FlightSimulatorBMPReader::isImageOpaque()
 {
-    return m_imageOpaque;
+    return m_imageIsOpaque;
 }
 
 bool S_FlightSimulatorBMPReader::isImageTransparent()
 {
-    return m_imageTransparent;
+    return m_imageIsTransparent;
 }
 
 S_FlightSimulatorBMPReader::ImageFormat S_FlightSimulatorBMPReader::getImageFormat()
 {
     return m_imageFormat;
 }
-
-//    qDebug(QString("BMP Alpha: ").append(QString::number(bmp_fsx_header.Alpha)).toLatin1().data());
-//    qDebug(QString("bmp_info_header sz: ").append(QString::number(bmp_info_header.biSize)).toLatin1().data());
-//    qDebug(QString("S_BMP_FILEHEADER sz: ").append(QString::number(sizeof(S_BMP_FILEHEADER))).toLatin1().data());
-//    qDebug(QString("S_BMP_INFOHEADER sz: ").append(QString::number(sizeof(S_BMP_INFOHEADER))).toLatin1().data());
-//    qDebug(QString("S_BMP_FSXHEADER sz: ").append(QString::number(sizeof(S_BMP_FSXHEADER))).toLatin1().data());
-
-//    qDebug(QString("biSizeImage: ").append(QString::number(bmp_info_header.biSizeImage)).toLatin1().data());
-//    qDebug(QString("File size fld:").append(QString::number(bmp_file_header.bfSize)).toLatin1().data());
-//    qDebug(QString("bfOffBits:").append(QString::number(bmp_file_header.bfOffBits)).toLatin1().data());
-//    qDebug(QString::number(sizeof(bmp_file_header)).toLatin1().data());
-
