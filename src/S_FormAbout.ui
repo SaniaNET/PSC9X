@@ -17,7 +17,7 @@
    <item>
     <widget class="QLabel" name="nameLabel">
      <property name="text">
-      <string>PSC9X - Photo Scenery Converter FS9 to FSX v0.06</string>
+      <string>PSC9X - Photo Scenery Converter FS9 to FSX v0.07</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>

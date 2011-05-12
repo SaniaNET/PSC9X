@@ -4,27 +4,32 @@
 <context>
     <name>S_BuilderThread</name>
     <message>
-        <location filename="S_BuilderThread.cpp" line="40"/>
+        <location filename="S_BuilderThread.cpp" line="43"/>
+        <source>Conversion started</source>
+        <translation type="unfinished">Конвертация начата</translation>
+    </message>
+    <message>
+        <location filename="S_BuilderThread.cpp" line="48"/>
         <source>Step 1 of 2. Source folder scanning...</source>
         <translation type="unfinished">Шаг 1 из 2. Сканирование каталога исходников...</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="125"/>
+        <location filename="S_BuilderThread.cpp" line="163"/>
         <source>Step 2 of 2. Build images...</source>
         <translation type="unfinished">Шаг 2 из 2. Построение изображений...</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="134"/>
+        <location filename="S_BuilderThread.cpp" line="181"/>
         <source>Tile &quot;%1&quot; saved.</source>
         <translation type="unfinished">Тайл &quot;%1&quot; сохранен.</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="144"/>
-        <source>Converting complete.</source>
-        <translation type="unfinished">Конвертация завершена.</translation>
+        <location filename="S_BuilderThread.cpp" line="191"/>
+        <source>Conversion complete</source>
+        <translation type="unfinished">Конвертация завершена</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="185"/>
+        <location filename="S_BuilderThread.cpp" line="232"/>
         <source>Break.</source>
         <translation type="unfinished">Прерывание.</translation>
     </message>
@@ -95,27 +100,32 @@
 <context>
     <name>S_FlightSimulatorTile</name>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="178"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="182"/>
         <source>Tile &quot;%1&quot; .inf create error.</source>
         <translation type="unfinished">Ошибка создания файла &quot;%1&quot; .inf для тайла.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="212"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="216"/>
         <source>BMP tile &quot;%1&quot; image dimensions is not multiple of 256x256.</source>
         <translation type="unfinished">Размеры BMP тайла &quot;%1&quot; не кратны 256x256.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="218"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="222"/>
         <source>BMP tile &quot;%1&quot; read error: </source>
         <translation type="unfinished">Ошибка чтения BMP тайла &quot;%1&quot;: </translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="336"/>
-        <source>Tile &quot;%1&quot; begin painting error.</source>
+        <location filename="S_FlightSimulatorTile.cpp" line="251"/>
+        <source>Tile &quot;%1&quot; debug painting begin error. Pass painting.</source>
+        <translation type="unfinished">Ошибка начала отладочного рисования тайла &quot;%1&quot;. Пропускаем рисование.</translation>
+    </message>
+    <message>
+        <location filename="S_FlightSimulatorTile.cpp" line="353"/>
+        <source>Tile &quot;%1&quot; painting begin error.</source>
         <translation type="unfinished">Ошибка начала рисования тайла &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="404"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="423"/>
         <source>Tile &quot;%1&quot; save error.</source>
         <translation type="unfinished">Ошибка сохранения тайла &quot;%1&quot;.</translation>
     </message>
@@ -130,8 +140,8 @@
     </message>
     <message>
         <location filename="S_FormAbout.ui" line="20"/>
-        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.06</source>
-        <oldsource>PSC9X - Photo Scenery Converter FS9 to FSX v0.05</oldsource>
+        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.07</source>
+        <oldsource>PSC9X - Photo Scenery Converter FS9 to FSX v0.06</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message utf8="true">
@@ -179,117 +189,116 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="29"/>
-        <location filename="S_FormMain.ui" line="39"/>
+        <location filename="S_FormMain.ui" line="35"/>
+        <location filename="S_FormMain.ui" line="51"/>
         <source>...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="49"/>
+        <location filename="S_FormMain.ui" line="61"/>
         <source>Destination folder:</source>
         <translation type="unfinished">Директория назначения:</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="56"/>
+        <location filename="S_FormMain.ui" line="68"/>
         <source>Source folder:</source>
         <translation type="unfinished">Директория исходников:</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="96"/>
+        <location filename="S_FormMain.ui" line="75"/>
+        <source>BGL-file QMID (LOD+2) level:</source>
+        <translation type="unfinished">Уровень QMID (LOD+2) BGL-файла:</translation>
+    </message>
+    <message>
+        <location filename="S_FormMain.ui" line="108"/>
         <source>Compression quality:</source>
         <translation type="unfinished">Качество сжатия:</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="107"/>
+        <location filename="S_FormMain.ui" line="119"/>
         <source>Convert</source>
         <translation type="unfinished">Конвертировать</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="114"/>
+        <location filename="S_FormMain.ui" line="126"/>
         <source>Break</source>
         <translation type="unfinished">Прервать</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="121"/>
+        <location filename="S_FormMain.ui" line="133"/>
         <source>Clear log</source>
         <translation type="unfinished">Очистить лог</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="147"/>
+        <location filename="S_FormMain.ui" line="159"/>
         <source>&amp;Help</source>
         <translation type="unfinished">&amp;Справка</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="156"/>
+        <location filename="S_FormMain.ui" line="168"/>
         <source>&amp;File</source>
         <translation type="unfinished">&amp;Файл</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="168"/>
-        <location filename="S_FormMain.ui" line="171"/>
+        <location filename="S_FormMain.ui" line="180"/>
+        <location filename="S_FormMain.ui" line="183"/>
         <source>About Qt</source>
         <translation type="unfinished">О Qt</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="176"/>
+        <location filename="S_FormMain.ui" line="188"/>
         <source>E&amp;xit</source>
         <translation type="unfinished">В&amp;ыход</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="179"/>
+        <location filename="S_FormMain.ui" line="191"/>
         <source>Exit</source>
         <translation type="unfinished">Выход</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="182"/>
+        <location filename="S_FormMain.ui" line="194"/>
         <source>Ctrl+Q</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="187"/>
-        <location filename="S_FormMain.ui" line="190"/>
+        <location filename="S_FormMain.ui" line="199"/>
+        <location filename="S_FormMain.ui" line="202"/>
         <source>About PSC9X</source>
         <translation type="unfinished">О программе PSC9X</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="203"/>
-        <location filename="S_FormMain.ui" line="206"/>
+        <location filename="S_FormMain.ui" line="215"/>
+        <location filename="S_FormMain.ui" line="218"/>
         <source>About Squish</source>
         <translation type="unfinished">О Squish</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="195"/>
+        <location filename="S_FormMain.ui" line="207"/>
         <source>&amp;Options</source>
         <translation type="unfinished">&amp;Опции</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="63"/>
-        <source>BGL file QMID (LOD+2) level:</source>
-        <oldsource>BGL QMID (LOD+2) level:</oldsource>
-        <translation type="unfinished">Уровень QMID (LOD+2) BGL-файла:</translation>
-    </message>
-    <message>
-        <location filename="S_FormMain.ui" line="198"/>
+        <location filename="S_FormMain.ui" line="210"/>
         <source>Options</source>
         <translation type="unfinished">Опции</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="238"/>
+        <location filename="S_FormMain.cpp" line="280"/>
         <source>Select source folder</source>
         <translation type="unfinished">Выберите директорию исходников</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="243"/>
+        <location filename="S_FormMain.cpp" line="285"/>
         <source>Select destination folder</source>
         <translation type="unfinished">Выберите директорию назначения</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="338"/>
+        <location filename="S_FormMain.cpp" line="380"/>
         <source>Warning</source>
         <translation type="unfinished">Предупреждение</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="338"/>
+        <location filename="S_FormMain.cpp" line="380"/>
         <source>Application closing is impossible until termination of conversion process.</source>
         <translation type="unfinished">Закрытие приложения невозможно до завершения процесса преобразования.</translation>
     </message>
@@ -335,6 +344,36 @@ p, li { white-space: pre-wrap; }
         <location filename="S_FormOptions.ui" line="89"/>
         <source>+</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="100"/>
+        <source>Exclude tiles list file:</source>
+        <translation type="unfinished">Файл списка тайлов исключений:</translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="116"/>
+        <source>...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="129"/>
+        <source>X</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="138"/>
+        <source>Draw debug labels</source>
+        <translation type="unfinished">Отрисовывать отладочные надписи</translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.cpp" line="80"/>
+        <source>Open exclude tiles list file</source>
+        <translation type="unfinished">Открыть файл списка тайлов исключений</translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.cpp" line="82"/>
+        <source>Text documents (*.txt)</source>
+        <translation type="unfinished">Текстовые документы (*.txt)</translation>
     </message>
 </context>
 </TS>

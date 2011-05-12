@@ -1,6 +1,10 @@
 #include "S_BuilderThread.h"
 #include <QDir>
 #include "S_FormMain.h"
+#include <QTextStream>
+#include <QStringList>
+//#include <QDebug>
+#include <QTime>
 
 S_BuilderThread::S_BuilderThread(QObject* parent, S_FlightSimulatorTileMap* srcTilesMap, S_FlightSimulatorTileMap* dstTilesMap) :
     QThread(parent)
@@ -23,6 +27,8 @@ S_BuilderThread::S_BuilderThread(QObject* parent, S_FlightSimulatorTileMap* srcT
     m_passBrokenTiles = mainForm->getPassBrokenTiles();
     m_verticalMirrorSourceTiles = mainForm->getVerticalMirrorSourceTiles();
     m_imageMaxSizeMultiplicity = mainForm->getImageMaxSizeMultiplicity();
+    m_drawDebugLabels = mainForm->getDrawDebugLabels();
+    m_excludeTilesListFile = mainForm->getExcludeTilesListFile();
 
     m_mainFormMutex = mainForm->getMainFormMutex();
     m_breakConversionPointer = mainForm->getBreakConversionPointer();
@@ -34,10 +40,30 @@ void S_BuilderThread::run()
     if(!sourceDir.exists())
         return; // TODO
 
+    emit appendLogText(tr("Conversion started") + ": " + QTime::currentTime().toString());
+
     m_totalTilesCount = 0;
 
     emit progressBarValueChanged(0);
     emit progressTextChanged(tr("Step 1 of 2. Source folder scanning..."));
+
+    // 0. Read excludes
+    QStringList excludeTilesList;
+    if(!m_excludeTilesListFile.isEmpty()) // TODO
+    {
+        QFile excludeTilesListFile(m_excludeTilesListFile);
+        if (excludeTilesListFile.open(QIODevice::ReadOnly))
+        {
+            QTextStream excludeTilesListStream(&excludeTilesListFile);
+
+            QString line;
+            do {
+                line = excludeTilesListStream.readLine();
+                if(!line.isEmpty())
+                    excludeTilesList.append(line);
+            } while (!line.isNull());
+        }
+    }
 
     // 1. Scan images
     QFileInfoList list = sourceDir.entryInfoList();
@@ -54,6 +80,18 @@ void S_BuilderThread::run()
             continue;
 
         QString fileName = fileInfo.fileName();
+
+        bool excludeThisTile = false;
+        foreach(QString excludeTile, excludeTilesList)
+            if(fileName.startsWith(excludeTile))
+            {
+                excludeThisTile = true;
+                break;
+            }
+
+        if(excludeThisTile)
+            continue;
+
         // Only Summer
         if(fileName.right(6).toUpper() != "SU.BMP" || fileName.length() != 21)
             continue;
@@ -129,7 +167,16 @@ void S_BuilderThread::run()
         if(breakConversion())
             break;
 
-        if(tile->saveDestinationTile(this, m_destinationFolder, m_compressionQuality, m_singleDestinationImage, m_passCompletelyTransparentTiles, m_passBrokenTiles, (256 << m_imageMaxSizeMultiplicity)))
+        S_FlightSimulatorTileParameters parameters;
+        parameters.destinationFolder = m_destinationFolder;
+        parameters.compressionQuality = m_compressionQuality;
+        parameters.singleDestinationImage = m_singleDestinationImage;
+        parameters.passCompletelyTransparentTiles = m_passCompletelyTransparentTiles;
+        parameters.passBrokenTiles = m_passBrokenTiles;
+        parameters.imageMaxSize = (256 << m_imageMaxSizeMultiplicity);
+        parameters.drawDebugLabels = m_drawDebugLabels;
+
+        if(tile->saveDestinationTile(this, parameters))
         {
             emit appendLogText(tr("Tile \"%1\" saved.").arg(tile->getTileName()));
         }
@@ -141,7 +188,7 @@ void S_BuilderThread::run()
         return;
     }
 
-    emit appendLogText(tr("Converting complete."));
+    emit appendLogText(tr("Conversion complete") + ": " + QTime::currentTime().toString());
     emit progressBarValueChanged(0);
     emit progressTextChanged("");
 }

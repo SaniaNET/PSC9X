@@ -39,6 +39,10 @@ public:
     void setVerticalMirrorSourceTiles(bool verticalMirrorSourceTiles);
     int getImageMaxSizeMultiplicity();
     void setImageMaxSizeMultiplicity(int imageMaxSizeMultiplicity);
+    bool getDrawDebugLabels();
+    void setDrawDebugLabels(bool drawDebugLabels);
+    QString getExcludeTilesListFile();
+    void setExcludeTilesListFile(QString excludeTilesListFile);
 
     int getProgressBarValue();
 
@@ -80,6 +84,8 @@ private:
     bool m_passBrokenTiles;
     bool m_verticalMirrorSourceTiles;
     int m_imageMaxSizeMultiplicity;
+    bool m_drawDebugLabels;
+    QString m_excludeTilesListFile;
 
     QApplication* m_app;
     S_FlightSimulatorTileMap m_srcTilesMap;

@@ -28,6 +28,25 @@ typedef QMap<int, S_TileDescriptionMap> S_TileDescriptionMapMap;
 
 //
 
+struct S_FlightSimulatorTileParameters
+{
+    QString destinationFolder;
+    int compressionQuality;
+    bool singleDestinationImage;
+    bool passCompletelyTransparentTiles;
+    bool passBrokenTiles;
+    int imageMaxSize;
+    bool drawDebugLabels;
+};
+
+struct S_FlightSimulatorTileInternalParameters
+{
+    QString destinationTileFolder;
+    S_TileDescriptionMapMap* destinationImagesMap;
+};
+
+//
+
 class S_BuilderThread;
 
 class S_FlightSimulatorTile : public QObject
@@ -41,9 +60,9 @@ public:
     QString getTileName();
     QString getFileName();
 
-    bool saveDestinationTile(S_BuilderThread* builderThread, QString destinationFolder, int compressionQuality, bool singleDestinationImage, bool passCompletelyTransparentTiles, bool passBrokenTiles, int imageMaxSize);
-    S_Image getImage(S_BuilderThread* builderThread, QString destinationTileFolder, bool singleDestinationImage, bool passCompletelyTransparentTiles, bool passBrokenTiles, int imageMaxSize, S_TileDescriptionMapMap& destinationImagesMap);
-    void saveImage(S_BuilderThread* builderThread, QString destinationTileFolder, S_Image image, S_TileDescriptionMapMap& destinationImagesMap);
+    bool saveDestinationTile(S_BuilderThread* builderThread, S_FlightSimulatorTileParameters& parameters);
+    S_Image getImage(S_BuilderThread* builderThread, S_FlightSimulatorTileParameters& parameters, S_FlightSimulatorTileInternalParameters& internalParameters);
+    void saveImage(S_BuilderThread* builderThread, S_FlightSimulatorTileInternalParameters& internalParameters, S_Image image);
 
     S_FlightSimulatorTileMap childTiles;
 

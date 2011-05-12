@@ -1,6 +1,11 @@
 PSC9X - Photo Scenery Converter FS9 to FSX
 ==========================================
 
+Version 0.07
+- Added possibility of drawing names of source tiles on the output image
+- Added possibility to specify the list of tiles-exceptions which don't need to be processed
+- Changed storage location of the program settings from %APPDATA %\Sania to the application directory
+
 Version 0.06
 - Added support of source tiles with resolution exceeding 256x256
 - Changed unit of measure of the size of output BGL-files from LOD to QMID Level (QMID = LOD + 2)

@@ -21,6 +21,7 @@ public:
     const bool isImageSizeMultiple() const;
     const int getImageSizeMultiplicity() const;
     const bool isImageSaved() const;
+    QImage* getImagePointer();
 
     S_Image(const S_Image&);
     S_Image& operator=(const S_Image&);

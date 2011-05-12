@@ -26,6 +26,7 @@ public slots:
 private slots:
     void on_imageMaxSizeMultiplicityMinusToolButton_clicked();
     void on_imageMaxSizeMultiplicityPlusToolButton_clicked();
+    void on_excludeTilesListFileToolButton_clicked();
 };
 
 #endif // S_FORMOPTIONS_H

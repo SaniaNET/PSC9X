@@ -37,6 +37,8 @@ private:
     bool m_passBrokenTiles;
     bool m_verticalMirrorSourceTiles;
     int m_imageMaxSizeMultiplicity;
+    bool m_drawDebugLabels;
+    QString m_excludeTilesListFile;
 
     quint64 m_totalTilesCount;
     quint64 m_currentTilesCount;

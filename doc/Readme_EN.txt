@@ -1,4 +1,4 @@
-PSC9X - Photo Scenery Converter FS9 to FSX v0.05
+PSC9X - Photo Scenery Converter FS9 to FSX v0.07
 ================================================
 
 The utility "Photo Scenery Converter FS9 to FSX" is intended for conversion of the photosceneries created initially for FS9 to the native FSX format.
@@ -30,6 +30,8 @@ The operating instruction:
 8. Delete (or save in the separate directory for the subsequent recovery of the initial version) files of a binding of the photoscenery (for scenery France VFR it is the files beginning on "img _" (img_*.bgl)) from the appropriate directory "Scenery" (for example FSX_ROOT\Addon Scenery\FlightAlpesNordBP\Scenery in case of conversion of scenery FlightAlpes Nord);
 9. In the directory specified in step 8 place the bgl-files received in the directory of assignment after step 6;
 10. Launch FSX and fly.
+
+There is a possibility to eliminate defined tiles of source scenary from conversion process. For this purpose it is necessary to create the text file which each line should contain the tile name, for example 011222331001331 or 011222330120320 and to select this file in the options to the appropriate field. The given possibility will be useful, for example, at photoscenery "France VFR - FlightAlpes Nord" conversion in which "superfluous" tiles are available; the prepared file for conversion of the given photoscenario is included.
 
 PS: Sorry for my english
 

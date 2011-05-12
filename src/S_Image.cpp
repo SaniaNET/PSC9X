@@ -141,3 +141,8 @@ const bool S_Image::isImageSaved() const
 {
     return m_imageIsSaved;
 }
+
+QImage* S_Image::getImagePointer()
+{
+    return &m_image;
+}

@@ -3,9 +3,12 @@
 
 #include <QMessageBox>
 #include <QFileDialog>
+#include <QFileInfo>
 #include "S_FormAbout.h"
 #include "S_FormOptions.h"
 #include "S_FormAboutSquish.h"
+
+//#include <QDebug>
 
 S_FormMain::S_FormMain(QApplication* app, QWidget *parent) :
     QMainWindow(parent),
@@ -20,6 +23,7 @@ S_FormMain::S_FormMain(QApplication* app, QWidget *parent) :
     m_singleDestinationImage = false;
     m_verticalMirrorSourceTiles = false;
     m_imageMaxSizeMultiplicity = 5;
+    m_drawDebugLabels = false;
 
     applicationSettings(false);
     m_builderThread = NULL;
@@ -40,7 +44,11 @@ S_FormMain::~S_FormMain()
 
 void S_FormMain::applicationSettings(bool write)
 {
-    QSettings settings(QSettings::IniFormat, QSettings::UserScope, QLatin1String("Sania"), QLatin1String("PSC9X"));
+    QFileInfo fileInfo(QCoreApplication::applicationFilePath());
+
+    QString iniFileName = QDir::toNativeSeparators(fileInfo.absolutePath()) + QDir::separator() + fileInfo.completeBaseName() + ".ini";
+
+    QSettings settings(iniFileName, QSettings::IniFormat);
     if(write)
         settings.clear();
 
@@ -58,7 +66,7 @@ void S_FormMain::applicationSettings(bool write)
     else if(settings.contains(settingsKey))
         setDestinationFolder(settings.value(settingsKey).toString());
 
-    settingsKey = "BglQMIDLevel";
+    settingsKey = "BglQmidLevel";
     if(write)
         settings.setValue(settingsKey, getBglQmidLevel());
     else if(settings.contains(settingsKey))
@@ -94,11 +102,23 @@ void S_FormMain::applicationSettings(bool write)
     else if(settings.contains(settingsKey))
         setVerticalMirrorSourceTiles(settings.value(settingsKey).toBool());
 
-    settingsKey = "ImageMaxSizeMultiplicity";
+    settingsKey = "Options/ImageMaxSizeMultiplicity";
     if(write)
         settings.setValue(settingsKey, getImageMaxSizeMultiplicity());
     else if(settings.contains(settingsKey))
         setImageMaxSizeMultiplicity(settings.value(settingsKey).toInt());
+
+    settingsKey = "Options/DrawDebugLabels";
+    if(write)
+        settings.setValue(settingsKey, getDrawDebugLabels());
+    else if(settings.contains(settingsKey))
+        setDrawDebugLabels(settings.value(settingsKey).toBool());
+
+    settingsKey = "Options/ExcludeTilesListFile";
+    if(write)
+        settings.setValue(settingsKey, getExcludeTilesListFile());
+    else if(settings.contains(settingsKey))
+        setExcludeTilesListFile(settings.value(settingsKey).toString());
 
     if(write)
         settings.sync();
@@ -205,6 +225,28 @@ void S_FormMain::setImageMaxSizeMultiplicity(int imageMaxSizeMultiplicity)
         m_imageMaxSizeMultiplicity = imageMaxSizeMultiplicity;
 }
 
+bool S_FormMain::getDrawDebugLabels()
+{
+    return m_drawDebugLabels;
+}
+
+void S_FormMain::setDrawDebugLabels(bool drawDebugLabels)
+{
+    if(getDrawDebugLabels() != drawDebugLabels)
+        m_drawDebugLabels = drawDebugLabels;
+}
+
+QString S_FormMain::getExcludeTilesListFile()
+{
+    return m_excludeTilesListFile;
+}
+
+void S_FormMain::setExcludeTilesListFile(QString excludeTilesListFile)
+{
+    if(getExcludeTilesListFile() != excludeTilesListFile)
+        m_excludeTilesListFile = excludeTilesListFile;
+}
+
 //
 
 int S_FormMain::getProgressBarValue()
@@ -246,7 +288,7 @@ void S_FormMain::on_destinationFolderToolButton_clicked()
 QString S_FormMain::selectFolder(QString dir, QString caption)
 {
     QString newDir = QFileDialog::getExistingDirectory(this, caption, dir);
-    return newDir.isEmpty() ? dir : newDir;
+    return newDir.isEmpty() ? dir : QDir::toNativeSeparators(newDir);
 }
 
 void S_FormMain::on_convertPushButton_clicked()
