@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QImage>
+#include "S_Util.h"
 
 class S_Image : public QObject
 {
@@ -21,6 +22,8 @@ public:
     const bool isImageSizeMultiple() const;
     const int getImageSizeMultiplicity() const;
     const bool isImageSaved() const;
+    const S_IntVector getSeasonMonths() const;
+    void setSeasonMonths(const S_IntVector& seasonMonths);
     QImage* getImagePointer();
 
     S_Image(const S_Image&);
@@ -33,6 +36,7 @@ private:
     bool m_imageSizeIsMultiple; // 256
     int m_imageSizeMultiplicity;
     bool m_imageIsSaved;
+    S_IntVector m_seasonMonths;
 
     void setNullData();
     void setImageSizeIsNotMultiple();

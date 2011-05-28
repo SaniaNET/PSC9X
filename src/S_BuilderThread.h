@@ -6,6 +6,7 @@
 #include "S_FlightSimulatorTile.h"
 #include <QString>
 #include <QMutex>
+#include "S_Util.h"
 
 class S_BuilderThread : public QThread
 {
@@ -19,10 +20,12 @@ public:
     void setCurrentTilesCount(int currentTilesCount);
 
     void emitSignalProgressBarValueChanged(int value);
-    void emitSignalAppendLogText(QString logText);
+    void emitSignalAppendLogText(const QString& logText);
     void progressReset();
 
     bool breakConversion();
+
+    S_IntVector getSeasonMonths(QString& tileName, S_Util::SeasonVariation season);
 
 private:
     S_FlightSimulatorTileMap* m_srcTilesMap;
@@ -45,6 +48,8 @@ private:
 
     QMutex* m_mainFormMutex;
     bool* m_breakConversionPointer;
+
+    S_SeasonVariationIntVectorMap m_seasonsMonths;
 
 signals:
     void progressTextChanged(QString progressText);

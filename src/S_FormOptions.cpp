@@ -3,6 +3,7 @@
 
 #include "S_FormMain.h"
 #include <QFileDialog>
+#include "S_SignalMapperObject.h"
 
 S_FormOptions::S_FormOptions(QWidget *parent) :
     QDialog(parent),
@@ -21,6 +22,67 @@ S_FormOptions::S_FormOptions(QWidget *parent) :
 
     ui->drawDebugLabelsCheckBox->setChecked(formMain->getDrawDebugLabels());
     ui->excludeTilesListFileLineEdit->setText(formMain->getExcludeTilesListFile());
+
+    // Seasons - months
+    // Header
+    QLabel* header = new QLabel(this);
+    header->setText(tr("Month"));
+    ui->seasonsMonthsLayout->addWidget(header, 0, 0, 2, 1);
+
+    header = new QLabel(this);
+    header->setText(tr("Season"));
+    ui->seasonsMonthsLayout->addWidget(header, 0, 1, 1, S_Util::SeasonsMap.count(), Qt::AlignHCenter);
+
+    int column = 1;
+    foreach(S_Util::SeasonVariation seasonKey, S_Util::SeasonsMap.keys())
+    {
+        header = new QLabel(this);
+        header->setText(S_Util::getSeasonTranslation(S_Util::SeasonsMap[seasonKey]));
+        ui->seasonsMonthsLayout->addWidget(header, 1, column, Qt::AlignHCenter);
+
+        column++;
+    }
+    // Rows
+    int row = 2;
+    m_signalMapper = new QSignalMapper(this);
+    foreach(int monthKey, S_Util::MonthsMap.keys())
+    {
+        const QString& monthName = S_Util::MonthsMap[monthKey];
+
+        header = new QLabel(this);
+        header->setText(S_Util::getMonthTranslation(monthName));
+        ui->seasonsMonthsLayout->addWidget(header, row, 0);
+
+        column = 1;
+
+        foreach(S_Util::SeasonVariation seasonKey, S_Util::SeasonsMap.keys())
+        {
+            QCheckBox* checkBox = new QCheckBox(this);
+
+            connect(checkBox, SIGNAL(clicked()), m_signalMapper, SLOT(map()));
+            S_SignalMapperObject* signalMapperObject = new S_SignalMapperObject(this);
+            signalMapperObject->Month = monthName;
+            signalMapperObject->Season = seasonKey;
+            m_signalMapper->setMapping(checkBox, signalMapperObject);
+
+            ui->seasonsMonthsLayout->addWidget(checkBox, row, column, Qt::AlignHCenter);
+
+            m_checkBoxesMaps[monthName][seasonKey] = checkBox;
+
+            column++;
+        }
+
+        row++;
+    }
+
+    foreach(S_Util::SeasonVariation seasonKey, S_Util::SeasonsMap.keys())
+    {
+        S_IntVector seasonMonths = formMain->getSeasonMonths(seasonKey);
+        foreach(int monthKey, seasonMonths)
+            m_checkBoxesMaps[S_Util::MonthsMap[monthKey]][seasonKey]->setCheckState(Qt::Checked);
+    }
+
+    connect(m_signalMapper, SIGNAL(mapped(QObject*)), this, SLOT(seasonsMonthsCheckBoxClicked(QObject*)));
 }
 
 S_FormOptions::~S_FormOptions()
@@ -40,6 +102,16 @@ void S_FormOptions::accept()
 
     formMain->setDrawDebugLabels(ui->drawDebugLabelsCheckBox->isChecked());
     formMain->setExcludeTilesListFile(ui->excludeTilesListFileLineEdit->text());
+
+    foreach(S_Util::SeasonVariation seasonKey, S_Util::SeasonsMap.keys())
+    {
+        S_IntVector seasonMonths;
+        foreach(int monthKey, S_Util::MonthsMap.keys())
+            if(m_checkBoxesMaps[S_Util::MonthsMap[monthKey]][seasonKey]->checkState() == Qt::Checked)
+                seasonMonths.append(monthKey);
+
+        formMain->setSeasonMonths(seasonKey, seasonMonths);
+    }
 
     QDialog::accept();
 }
@@ -82,4 +154,15 @@ void S_FormOptions::on_excludeTilesListFileToolButton_clicked()
                                                     tr("Text documents (*.txt)"));
     if(!fileName.isNull())
         ui->excludeTilesListFileLineEdit->setText(QDir::toNativeSeparators(fileName));
+}
+
+void S_FormOptions::seasonsMonthsCheckBoxClicked(QObject* object)
+{
+    S_SignalMapperObject* signalMapperObject = (S_SignalMapperObject*)object;
+
+    S_SeasonVariationCheckBoxMap& checkBoxesMap = m_checkBoxesMaps[signalMapperObject->Month];
+    if(checkBoxesMap[signalMapperObject->Season]->checkState() == Qt::Checked)
+        foreach(S_Util::SeasonVariation season, checkBoxesMap.keys())
+            if(season != signalMapperObject->Season && checkBoxesMap[season]->checkState() == Qt::Checked)
+                checkBoxesMap[season]->setCheckState(Qt::Unchecked);
 }

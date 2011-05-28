@@ -9,6 +9,9 @@
 #include <QTranslator>
 #include <QString>
 
+//#include <QDebug>
+//#include "S_Util.h"
+
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
@@ -26,6 +29,7 @@ int main(int argc, char *argv[])
     if(appTranslator.load(QLatin1String("PSC9X_") + locale, appTranslationsPath))
             app.installTranslator(&appTranslator);
 
+//    qDebug() << QApplication::translate("S_Util", S_Util::SeasonsTranslationsMap["Fall"].toLatin1 ().data (), 0, QApplication::UnicodeUTF8);
 //    qDebug(a.style()->metaObject()->className());
 //    qDebug(QStyleFactory::keys().join(", ").toLatin1().data());
 

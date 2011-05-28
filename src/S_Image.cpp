@@ -103,6 +103,7 @@ void S_Image::copyImageData(const S_Image& s_image)
     m_imageIsTransparent = s_image.isImageTransparent();
     m_imageSizeIsMultiple = s_image.isImageSizeMultiple();
     m_imageSizeMultiplicity = s_image.getImageSizeMultiplicity();
+    m_seasonMonths = s_image.getSeasonMonths();
 
     m_imageIsSaved = s_image.isImageSaved();
 }
@@ -140,6 +141,16 @@ const int S_Image::getImageSizeMultiplicity() const
 const bool S_Image::isImageSaved() const
 {
     return m_imageIsSaved;
+}
+
+const S_IntVector S_Image::getSeasonMonths() const
+{
+    return m_seasonMonths;
+}
+
+void S_Image::setSeasonMonths(const S_IntVector& seasonMonths)
+{
+    m_seasonMonths = seasonMonths;
 }
 
 QImage* S_Image::getImagePointer()

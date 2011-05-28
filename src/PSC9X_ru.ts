@@ -4,32 +4,37 @@
 <context>
     <name>S_BuilderThread</name>
     <message>
-        <location filename="S_BuilderThread.cpp" line="43"/>
+        <location filename="S_BuilderThread.cpp" line="48"/>
         <source>Conversion started</source>
         <translation type="unfinished">Конвертация начата</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="48"/>
+        <location filename="S_BuilderThread.cpp" line="53"/>
         <source>Step 1 of 2. Source folder scanning...</source>
         <translation type="unfinished">Шаг 1 из 2. Сканирование каталога исходников...</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="163"/>
+        <location filename="S_BuilderThread.cpp" line="118"/>
+        <source>Months for season &quot;%1&quot; is not selected. Season is passed.</source>
+        <translation type="unfinished">Месяцы для сезона &quot;%1&quot; не выбраны. Сезон пропущен.</translation>
+    </message>
+    <message>
+        <location filename="S_BuilderThread.cpp" line="220"/>
         <source>Step 2 of 2. Build images...</source>
         <translation type="unfinished">Шаг 2 из 2. Построение изображений...</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="181"/>
+        <location filename="S_BuilderThread.cpp" line="239"/>
         <source>Tile &quot;%1&quot; saved.</source>
         <translation type="unfinished">Тайл &quot;%1&quot; сохранен.</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="191"/>
+        <location filename="S_BuilderThread.cpp" line="250"/>
         <source>Conversion complete</source>
         <translation type="unfinished">Конвертация завершена</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="232"/>
+        <location filename="S_BuilderThread.cpp" line="291"/>
         <source>Break.</source>
         <translation type="unfinished">Прерывание.</translation>
     </message>
@@ -37,62 +42,62 @@
 <context>
     <name>S_FlightSimulatorBMPReader</name>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="100"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="101"/>
         <source>File not exists</source>
         <translation type="unfinished">Файл не существует</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="105"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="106"/>
         <source>File opening error</source>
         <translation type="unfinished">Ошибка открытия файла</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="125"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="126"/>
         <source>BMP file header reading error</source>
         <translation type="unfinished">Ошибка чтения заголовка BMP файла</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="131"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="132"/>
         <source>File is not BMP file</source>
         <translation type="unfinished">Файл не является BMP файлом</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="144"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="145"/>
         <source>BMP info header reading error</source>
         <translation type="unfinished">Ошибка чтения информационного заголовка BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="149"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="150"/>
         <source>Unsupported BMP info header size</source>
         <translation type="unfinished">Неподдерживаемый размер информационного заголовка BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="182"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="183"/>
         <source>Unsupported image compression type</source>
         <translation type="unfinished">Неподдерживаемый тип сжатия изображения</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="193"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="194"/>
         <source>BMP FSX header reading error</source>
         <translation type="unfinished">Ошибка чтения FSX заголовка BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="199"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="200"/>
         <source>Unsupported BMP format</source>
         <translation type="unfinished">Неподдерживаемый формат BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="204"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="205"/>
         <source>Unsupported BMP version</source>
         <translation type="unfinished">Неподдерживаемая версия BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="212"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="213"/>
         <source>BMP offset to the bitmap bits is incorrect</source>
         <translation type="unfinished">Некорректное смещение до битовой карты BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="220"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="221"/>
         <source>Compressed image reading error</source>
         <translation type="unfinished">Ошибка чтения сжатого изображения</translation>
     </message>
@@ -100,32 +105,32 @@
 <context>
     <name>S_FlightSimulatorTile</name>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="182"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="204"/>
         <source>Tile &quot;%1&quot; .inf create error.</source>
         <translation type="unfinished">Ошибка создания файла &quot;%1&quot; .inf для тайла.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="216"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="238"/>
         <source>BMP tile &quot;%1&quot; image dimensions is not multiple of 256x256.</source>
         <translation type="unfinished">Размеры BMP тайла &quot;%1&quot; не кратны 256x256.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="222"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="244"/>
         <source>BMP tile &quot;%1&quot; read error: </source>
         <translation type="unfinished">Ошибка чтения BMP тайла &quot;%1&quot;: </translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="251"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="273"/>
         <source>Tile &quot;%1&quot; debug painting begin error. Pass painting.</source>
         <translation type="unfinished">Ошибка начала отладочного рисования тайла &quot;%1&quot;. Пропускаем рисование.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="353"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="412"/>
         <source>Tile &quot;%1&quot; painting begin error.</source>
         <translation type="unfinished">Ошибка начала рисования тайла &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="423"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="496"/>
         <source>Tile &quot;%1&quot; save error.</source>
         <translation type="unfinished">Ошибка сохранения тайла &quot;%1&quot;.</translation>
     </message>
@@ -140,8 +145,8 @@
     </message>
     <message>
         <location filename="S_FormAbout.ui" line="20"/>
-        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.07</source>
-        <oldsource>PSC9X - Photo Scenery Converter FS9 to FSX v0.06</oldsource>
+        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.2</source>
+        <oldsource>PSC9X - Photo Scenery Converter FS9 to FSX v0.07</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message utf8="true">
@@ -283,22 +288,22 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished">Опции</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="280"/>
+        <location filename="S_FormMain.cpp" line="335"/>
         <source>Select source folder</source>
         <translation type="unfinished">Выберите директорию исходников</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="285"/>
+        <location filename="S_FormMain.cpp" line="340"/>
         <source>Select destination folder</source>
         <translation type="unfinished">Выберите директорию назначения</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="380"/>
+        <location filename="S_FormMain.cpp" line="435"/>
         <source>Warning</source>
         <translation type="unfinished">Предупреждение</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="380"/>
+        <location filename="S_FormMain.cpp" line="435"/>
         <source>Application closing is impossible until termination of conversion process.</source>
         <translation type="unfinished">Закрытие приложения невозможно до завершения процесса преобразования.</translation>
     </message>
@@ -366,14 +371,118 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished">Отрисовывать отладочные надписи</translation>
     </message>
     <message>
-        <location filename="S_FormOptions.cpp" line="80"/>
+        <location filename="S_FormOptions.ui" line="145"/>
+        <source>Seasons settings</source>
+        <oldsource>Seasons</oldsource>
+        <translation type="unfinished">Настройки сезонов</translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.cpp" line="29"/>
+        <source>Month</source>
+        <translation type="unfinished">Месяц</translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.cpp" line="33"/>
+        <source>Season</source>
+        <translation type="unfinished">Сезон</translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.cpp" line="152"/>
         <source>Open exclude tiles list file</source>
         <translation type="unfinished">Открыть файл списка тайлов исключений</translation>
     </message>
     <message>
-        <location filename="S_FormOptions.cpp" line="82"/>
+        <location filename="S_FormOptions.cpp" line="154"/>
         <source>Text documents (*.txt)</source>
         <translation type="unfinished">Текстовые документы (*.txt)</translation>
+    </message>
+</context>
+<context>
+    <name>S_Util</name>
+    <message>
+        <location filename="S_Util.cpp" line="181"/>
+        <source>January</source>
+        <translation type="unfinished">Январь</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="182"/>
+        <source>February</source>
+        <translation type="unfinished">Февраль</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="183"/>
+        <source>March</source>
+        <translation type="unfinished">Март</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="184"/>
+        <source>April</source>
+        <translation type="unfinished">Апрель</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="185"/>
+        <source>May</source>
+        <translation type="unfinished">Май</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="186"/>
+        <source>June</source>
+        <translation type="unfinished">Июнь</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="187"/>
+        <source>July</source>
+        <translation type="unfinished">Июль</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="188"/>
+        <source>August</source>
+        <translation type="unfinished">Август</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="189"/>
+        <source>September</source>
+        <translation type="unfinished">Сентябрь</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="190"/>
+        <source>October</source>
+        <translation type="unfinished">Октябрь</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="191"/>
+        <source>November</source>
+        <translation type="unfinished">Ноябрь</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="192"/>
+        <source>December</source>
+        <translation type="unfinished">Декабрь</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="201"/>
+        <source>Spring</source>
+        <translation type="unfinished">Весна</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="202"/>
+        <source>Summer</source>
+        <translation type="unfinished">Лето</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="203"/>
+        <source>Fall</source>
+        <translation type="unfinished">Осень</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="204"/>
+        <source>Winter</source>
+        <translation type="unfinished">Зима</translation>
+    </message>
+    <message>
+        <location filename="S_Util.cpp" line="205"/>
+        <source>Hard winter</source>
+        <translation type="unfinished">Снежная зима</translation>
     </message>
 </context>
 </TS>

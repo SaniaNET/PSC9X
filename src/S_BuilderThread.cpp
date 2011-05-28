@@ -5,6 +5,8 @@
 #include <QStringList>
 //#include <QDebug>
 #include <QTime>
+#include <QRegExp>
+#include <QList>
 
 S_BuilderThread::S_BuilderThread(QObject* parent, S_FlightSimulatorTileMap* srcTilesMap, S_FlightSimulatorTileMap* dstTilesMap) :
     QThread(parent)
@@ -29,6 +31,9 @@ S_BuilderThread::S_BuilderThread(QObject* parent, S_FlightSimulatorTileMap* srcT
     m_imageMaxSizeMultiplicity = mainForm->getImageMaxSizeMultiplicity();
     m_drawDebugLabels = mainForm->getDrawDebugLabels();
     m_excludeTilesListFile = mainForm->getExcludeTilesListFile();
+
+    foreach(S_Util::SeasonVariation season, S_Util::SeasonsMap.keys())
+        m_seasonsMonths[season] = mainForm->getSeasonMonths(season);
 
     m_mainFormMutex = mainForm->getMainFormMutex();
     m_breakConversionPointer = mainForm->getBreakConversionPointer();
@@ -66,43 +71,78 @@ void S_BuilderThread::run()
     }
 
     // 1. Scan images
-    QFileInfoList list = sourceDir.entryInfoList();
-    qint64 listSize = list.size();
-    for(qint64 i = 0; i < listSize; ++i)
-    {
-        if(breakConversion())
-            break;
-
-        emit progressBarValueChanged((i + 1) * 100 / listSize);
-
-        QFileInfo fileInfo = list[i];
-        if(fileInfo.isDir())
-            continue;
-
-        QString fileName = fileInfo.fileName();
-
-        bool excludeThisTile = false;
-        foreach(QString excludeTile, excludeTilesList)
-            if(fileName.startsWith(excludeTile))
-            {
-                excludeThisTile = true;
+    { // Block
+        QFileInfoList list = sourceDir.entryInfoList();
+        qint64 listSize = list.size();
+        // Match QRegExp
+        QRegExp fileNameRegExp("^(00|01|02|03|10|12)[0123]{13}(sp|su|fa|wi|hw|lm)\\.bmp$", Qt::CaseInsensitive);
+        S_Util::SeasonVariation seasonVariation;
+        QString fileName;
+        bool excludeThisTile;
+        S_FlightSimulatorTile* tile;
+        S_SeasonVariationVector skipSeasons;
+        S_SeasonVariationVector processSeasons;
+        QList<S_Util::SeasonVariation> seasonsList = S_Util::SeasonsMap.keys();
+        foreach(S_Util::SeasonVariation season, seasonsList)
+            if(!m_seasonsMonths[season].isEmpty())
+                processSeasons.append(season);
+        processSeasons.append(S_Util::SeasonVariation_LightMap);
+        for(qint64 i = 0; i < listSize; ++i)
+        {
+            if(breakConversion())
                 break;
+
+            emit progressBarValueChanged((i + 1) * 100 / listSize);
+
+            QFileInfo& fileInfo = list[i];
+            if(fileInfo.isDir())
+                continue;
+
+            fileName = fileInfo.fileName();
+
+            excludeThisTile = false;
+            foreach(QString excludeTile, excludeTilesList)
+                if(fileName.startsWith(excludeTile))
+                {
+                    excludeThisTile = true;
+                    break;
+                }
+
+            if(excludeThisTile)
+                continue;
+
+            if(!fileNameRegExp.exactMatch(fileName))
+                continue;
+
+            seasonVariation = S_Util::getSeasonVariationByName(fileName.mid(15, 2));
+
+            if(!processSeasons.contains(seasonVariation))
+            {
+                if(!skipSeasons.contains(seasonVariation))
+                {
+                    skipSeasons.append(seasonVariation);
+                    emit appendLogText(tr("Months for season \"%1\" is not selected. Season is passed.").arg(S_Util::getSeasonTranslation(S_Util::SeasonsMap[seasonVariation])));
+                }
+                continue;
             }
 
-        if(excludeThisTile)
-            continue;
+            QString tileName = fileName.left(15);
 
-        // Only Summer
-        if(fileName.right(6).toUpper() != "SU.BMP" || fileName.length() != 21)
-            continue;
+            if(m_srcTilesMap->contains(tileName))
+                tile = (*m_srcTilesMap)[tileName];
+            else
+            {
+                tile = new S_FlightSimulatorTile(tileName);
+                m_srcTilesMap->insert(tileName, tile);
+            }
 
-        QString tileName = fileName.left(15);
+            m_totalTilesCount++;
 
-        S_FlightSimulatorTile* tile = new S_FlightSimulatorTile(tileName);
-        m_totalTilesCount++;
-        tile->setFileName(fileInfo.absoluteFilePath());
+            tile->setFileName(fileInfo.absoluteFilePath(), seasonVariation);
 
-        m_srcTilesMap->insert(tileName, tile);
+            if(S_Util::SeasonsMap.keys().contains(seasonVariation)) // Only seasons
+                tile->calculateSeasonMonths(this, seasonVariation);
+        }
     }
 
     if(breakConversion())
@@ -114,41 +154,65 @@ void S_BuilderThread::run()
     }
 
     // 2. Build tiles tree
-    int bglLodTileNameLength = m_bglQmidLevel;
-    foreach(S_FlightSimulatorTile *tile, *m_srcTilesMap)
-    {
-        QString lodTileName = tile->getTileName().left(bglLodTileNameLength);
+    { // Block
+        int bglLodTileNameLength = m_bglQmidLevel;
+
         S_FlightSimulatorTile *tmpTile;
-        if (m_dstTilesMap->contains(lodTileName))
-        {
-            tmpTile = m_dstTilesMap->value(lodTileName);
-        }
-        else
-        {
-            tmpTile = new S_FlightSimulatorTile(lodTileName);
-            m_totalTilesCount++;
-            m_dstTilesMap->insert(lodTileName, tmpTile);
-        }
+        QString lodTileName;
+        S_FlightSimulatorTile *tmpTileNew;
 
-        for(int i = bglLodTileNameLength + 1; i < 15; ++i)
-        {
-            lodTileName = tile->getTileName().left(i);
+        S_SeasonVariationVector tileSeasonsVariations;
 
-            if (tmpTile->childTiles.contains(lodTileName))
+        foreach(S_FlightSimulatorTile *tile, *m_srcTilesMap)
+        {
+            tileSeasonsVariations.clear();
+            foreach(S_Util::SeasonVariation key, S_Util::SeasonsVariations)
+                if(tile->getContainsSeasonVariation(key))
+                    tileSeasonsVariations.append(key);
+
+            lodTileName = tile->getTileName().left(bglLodTileNameLength);
+            if (m_dstTilesMap->contains(lodTileName))
             {
-                tmpTile = tmpTile->childTiles.value(lodTileName);
+                tmpTile = m_dstTilesMap->value(lodTileName);
             }
             else
             {
-                S_FlightSimulatorTile *tmpTileNew;
-                tmpTileNew = new S_FlightSimulatorTile(lodTileName);
-                m_totalTilesCount++;
-                tmpTile->childTiles.insert(lodTileName, tmpTileNew);
-                tmpTile = tmpTileNew;
+                tmpTile = new S_FlightSimulatorTile(lodTileName);
+                m_dstTilesMap->insert(lodTileName, tmpTile);
             }
-        }
 
-        tmpTile->childTiles.insert(tile->getTileName(), tile);
+            foreach(S_Util::SeasonVariation key, tileSeasonsVariations)
+                if(!tmpTile->getContainsSeasonVariation(key))
+                {
+                    m_totalTilesCount++;
+                    tmpTile->setContainsSeasonVariation(key);
+                }
+
+            for(int i = bglLodTileNameLength + 1; i < 15; ++i)
+            {
+                lodTileName = tile->getTileName().left(i);
+
+                if (tmpTile->childTiles.contains(lodTileName))
+                {
+                    tmpTile = tmpTile->childTiles.value(lodTileName);
+                }
+                else
+                {
+                    tmpTileNew = new S_FlightSimulatorTile(lodTileName);
+                    tmpTile->childTiles.insert(lodTileName, tmpTileNew);
+                    tmpTile = tmpTileNew;
+                }
+
+                foreach(S_Util::SeasonVariation key, tileSeasonsVariations)
+                    if(!tmpTile->getContainsSeasonVariation(key))
+                    {
+                        m_totalTilesCount++;
+                        tmpTile->setContainsSeasonVariation(key);
+                    }
+            }
+
+            tmpTile->childTiles.insert(tile->getTileName(), tile);
+        }
     }
 
     if(breakConversion())
@@ -158,27 +222,30 @@ void S_BuilderThread::run()
     }
 
     // 3. Build images
-    m_currentTilesCount = 0;
-    emit progressBarValueChanged(0);
-    emit progressTextChanged(tr("Step 2 of 2. Build images..."));
-
-    foreach(S_FlightSimulatorTile *tile, *m_dstTilesMap)
-    {
-        if(breakConversion())
-            break;
+    { // Block
+        m_currentTilesCount = 0;
+        emit progressBarValueChanged(0);
+        emit progressTextChanged(tr("Step 2 of 2. Build images..."));
 
         S_FlightSimulatorTileParameters parameters;
-        parameters.destinationFolder = m_destinationFolder;
-        parameters.compressionQuality = m_compressionQuality;
-        parameters.singleDestinationImage = m_singleDestinationImage;
-        parameters.passCompletelyTransparentTiles = m_passCompletelyTransparentTiles;
-        parameters.passBrokenTiles = m_passBrokenTiles;
-        parameters.imageMaxSize = (256 << m_imageMaxSizeMultiplicity);
-        parameters.drawDebugLabels = m_drawDebugLabels;
-
-        if(tile->saveDestinationTile(this, parameters))
+        foreach(S_FlightSimulatorTile *tile, *m_dstTilesMap)
         {
-            emit appendLogText(tr("Tile \"%1\" saved.").arg(tile->getTileName()));
+            if(breakConversion())
+                break;
+
+            parameters.destinationFolder = m_destinationFolder;
+            parameters.compressionQuality = m_compressionQuality;
+            parameters.singleDestinationImage = m_singleDestinationImage;
+            parameters.passCompletelyTransparentTiles = m_passCompletelyTransparentTiles;
+            parameters.passBrokenTiles = m_passBrokenTiles;
+//            parameters.imageMaxSize = (256 << m_imageMaxSizeMultiplicity);
+            parameters.imageMaxSizeMultiplicity = m_imageMaxSizeMultiplicity;
+            parameters.drawDebugLabels = m_drawDebugLabels;
+
+            if(tile->saveDestinationTile(this, parameters))
+            {
+                emit appendLogText(tr("Tile \"%1\" saved.").arg(tile->getTileName()));
+            }
         }
     }
 
@@ -213,7 +280,7 @@ void S_BuilderThread::emitSignalProgressBarValueChanged(int value)
     emit progressBarValueChanged(value);
 }
 
-void S_BuilderThread::emitSignalAppendLogText(QString logText)
+void S_BuilderThread::emitSignalAppendLogText(const QString& logText)
 {
     emit appendLogText(logText);
 }
@@ -232,4 +299,10 @@ void S_BuilderThread::progressReset()
     emit appendLogText(tr("Break."));
     emit progressBarValueChanged(0);
     emit progressTextChanged("");
+}
+
+S_IntVector S_BuilderThread::getSeasonMonths(QString& tileName, S_Util::SeasonVariation season)
+{
+    { QString pass = tileName; pass = ""; } // pass tileName
+    return m_seasonsMonths[season];
 }

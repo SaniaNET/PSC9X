@@ -4,8 +4,10 @@
 #include <QObject>
 #include <QString>
 #include <QMap>
+#include <QList>
 #include <QImage>
 #include "S_Image.h"
+#include "S_Util.h"
 
 class S_FlightSimulatorTile;
 
@@ -20,6 +22,7 @@ struct S_TileDescription
     bool imageIsOpaque;
     double ulxMap;
     double ulyMap;
+    QString tileSeasonVariation;
 };
 
 typedef QMap<QString, S_TileDescription> S_TileDescriptionMap;
@@ -35,34 +38,36 @@ struct S_FlightSimulatorTileParameters
     bool singleDestinationImage;
     bool passCompletelyTransparentTiles;
     bool passBrokenTiles;
-    int imageMaxSize;
+    int imageMaxSizeMultiplicity;
     bool drawDebugLabels;
-};
-
-struct S_FlightSimulatorTileInternalParameters
-{
-    QString destinationTileFolder;
-    S_TileDescriptionMapMap* destinationImagesMap;
 };
 
 //
 
 class S_BuilderThread;
 
+struct S_FlightSimulatorTileInternalParameters;
+
 class S_FlightSimulatorTile : public QObject
 {
     Q_OBJECT
 public:
-    explicit S_FlightSimulatorTile(QString tileName, QObject *parent = 0);
+
+    explicit S_FlightSimulatorTile(const QString& tileName, QObject *parent = 0);
     ~S_FlightSimulatorTile();
 
-    void setFileName(QString fileName);
+    void setFileName(const QString& fileName, const S_Util::SeasonVariation seasonVariation);
     QString getTileName();
-    QString getFileName();
+    QString getFileName(const S_Util::SeasonVariation seasonVariation);
 
     bool saveDestinationTile(S_BuilderThread* builderThread, S_FlightSimulatorTileParameters& parameters);
     S_Image getImage(S_BuilderThread* builderThread, S_FlightSimulatorTileParameters& parameters, S_FlightSimulatorTileInternalParameters& internalParameters);
-    void saveImage(S_BuilderThread* builderThread, S_FlightSimulatorTileInternalParameters& internalParameters, S_Image image);
+    void saveImage(S_BuilderThread* builderThread, S_FlightSimulatorTileInternalParameters& internalParameters, S_Image& image);
+
+    bool getContainsSeasonVariation(S_Util::SeasonVariation seasonVariation);
+    void setContainsSeasonVariation(S_Util::SeasonVariation seasonVariation);
+
+    void calculateSeasonMonths(S_BuilderThread* builderThread, S_Util::SeasonVariation season);
 
     S_FlightSimulatorTileMap childTiles;
 
@@ -80,7 +85,19 @@ private:
     double m_lonRight;
     double m_latDown;
     double m_latUp;
-    QString m_fileName;
+
+    S_SeasonVariationStringMap m_fileNames;
+
+    S_SeasonVariationVector m_seasonsVariations;
+
+    S_SeasonVariationIntVectorMap m_seasonsMonths;
+};
+
+struct S_FlightSimulatorTileInternalParameters
+{
+    QString destinationTileFolder;
+    S_TileDescriptionMapMap* destinationImagesMap;
+    S_Util::SeasonVariation seasonVariation;
 };
 
 #endif // S_FLIGHTSIMULATORTILE_H

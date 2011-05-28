@@ -6,14 +6,14 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
-    <height>250</height>
+    <width>500</width>
+    <height>400</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Options</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="verticalLayout_2">
    <item>
     <widget class="QCheckBox" name="passCompletelyTransparentTilesCheckBox">
      <property name="text">
@@ -137,6 +137,18 @@
      <property name="text">
       <string>Draw debug labels</string>
      </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="seasonsMonthsGroupBox">
+     <property name="title">
+      <string>Seasons settings</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+       <layout class="QGridLayout" name="seasonsMonthsLayout"/>
+      </item>
+     </layout>
     </widget>
    </item>
    <item>

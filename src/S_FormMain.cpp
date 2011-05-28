@@ -25,10 +25,27 @@ S_FormMain::S_FormMain(QApplication* app, QWidget *parent) :
     m_imageMaxSizeMultiplicity = 5;
     m_drawDebugLabels = false;
 
-    applicationSettings(false);
+//    m_seasonsMonths.insert(S_Util::SeasonVariation_Spring, S_IntVector());
+//    m_seasonsMonths.insert(S_Util::SeasonVariation_Summer, S_IntVector());
+//    m_seasonsMonths.insert(S_Util::SeasonVariation_Fall, S_IntVector());
+//    m_seasonsMonths.insert(S_Util::SeasonVariation_Winter, S_IntVector());
+//    m_seasonsMonths.insert(S_Util::SeasonVariation_HardWinter, S_IntVector());
+
+    bool seasonsMonthsIsSet = false;
+
+    applicationSettings(false, &seasonsMonthsIsSet);
+
+    if(!seasonsMonthsIsSet)
+    {
+        S_IntVector& summerMonths = m_seasonsMonths[S_Util::SeasonVariation_Summer];
+        foreach(int i, S_Util::MonthsMap.keys())
+            summerMonths.append(i);
+    }
+
     m_builderThread = NULL;
 
     m_mainFormMutex = new QMutex();
+
 }
 
 S_FormMain::~S_FormMain()
@@ -42,7 +59,7 @@ S_FormMain::~S_FormMain()
     delete ui;
 }
 
-void S_FormMain::applicationSettings(bool write)
+void S_FormMain::applicationSettings(bool write, bool* seasonsMonthsIsSet)
 {
     QFileInfo fileInfo(QCoreApplication::applicationFilePath());
 
@@ -120,6 +137,34 @@ void S_FormMain::applicationSettings(bool write)
     else if(settings.contains(settingsKey))
         setExcludeTilesListFile(settings.value(settingsKey).toString());
 
+    { // Block
+        S_IntVector usedMonths;
+
+        foreach(S_Util::SeasonVariation season, S_Util::SeasonsMap.keys())
+        {
+            settingsKey = "Seasons/" + S_Util::SeasonsMap[season];
+            if(write)
+            {
+                settings.setValue(settingsKey, S_Util::getMonthsString(getSeasonMonths(season)));
+            }
+            else if(settings.contains(settingsKey))
+            {
+                if(seasonsMonthsIsSet)
+                    *seasonsMonthsIsSet = true;
+
+                S_IntVector verifiedMonthsVector;
+                foreach(int i, S_Util::getMonthsVector(settings.value(settingsKey).toString()))
+                    if(!usedMonths.contains(i))
+                    {
+                        verifiedMonthsVector.append(i);
+                        usedMonths.append(i);
+                    }
+
+                setSeasonMonths(season, verifiedMonthsVector);
+            }
+        }
+    }
+
     if(write)
         settings.sync();
 }
@@ -131,7 +176,7 @@ QString S_FormMain::getSourceFolder()
     return ui->sourceFolderLineEdit->text();
 }
 
-void S_FormMain::setSourceFolder(QString sourceFolder)
+void S_FormMain::setSourceFolder(const QString& sourceFolder)
 {
     if(getSourceFolder() != sourceFolder)
         ui->sourceFolderLineEdit->setText(sourceFolder);
@@ -142,7 +187,7 @@ QString S_FormMain::getDestinationFolder()
     return ui->destinationFolderLineEdit->text();
 }
 
-void S_FormMain::setDestinationFolder(QString destinationFolder)
+void S_FormMain::setDestinationFolder(const QString& destinationFolder)
 {
     if(getDestinationFolder() != destinationFolder)
         ui->destinationFolderLineEdit->setText(destinationFolder);
@@ -241,10 +286,20 @@ QString S_FormMain::getExcludeTilesListFile()
     return m_excludeTilesListFile;
 }
 
-void S_FormMain::setExcludeTilesListFile(QString excludeTilesListFile)
+void S_FormMain::setExcludeTilesListFile(const QString& excludeTilesListFile)
 {
     if(getExcludeTilesListFile() != excludeTilesListFile)
         m_excludeTilesListFile = excludeTilesListFile;
+}
+
+S_IntVector S_FormMain::getSeasonMonths(S_Util::SeasonVariation season)
+{
+    return m_seasonsMonths[season];
+}
+
+void S_FormMain::setSeasonMonths(S_Util::SeasonVariation season, S_IntVector& value)
+{
+    m_seasonsMonths[season] = value;
 }
 
 //
@@ -285,7 +340,7 @@ void S_FormMain::on_destinationFolderToolButton_clicked()
     setDestinationFolder(selectFolder(getDestinationFolder(), tr("Select destination folder")));
 }
 
-QString S_FormMain::selectFolder(QString dir, QString caption)
+QString S_FormMain::selectFolder(const QString& dir, const QString& caption)
 {
     QString newDir = QFileDialog::getExistingDirectory(this, caption, dir);
     return newDir.isEmpty() ? dir : QDir::toNativeSeparators(newDir);

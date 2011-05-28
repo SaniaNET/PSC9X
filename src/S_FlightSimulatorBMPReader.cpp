@@ -49,19 +49,19 @@ S_FlightSimulatorBMPReader::S_FlightSimulatorBMPReader()
     setFileName("");
 }
 
-S_FlightSimulatorBMPReader::S_FlightSimulatorBMPReader(QString fileName)
+S_FlightSimulatorBMPReader::S_FlightSimulatorBMPReader(const QString& fileName)
 {
     setFileName(fileName);
 }
 
-void S_FlightSimulatorBMPReader::setFileName(QString fileName)
+void S_FlightSimulatorBMPReader::setFileName(const QString& fileName)
 {
     m_fileName = fileName;
     setErrorMessage("");
     setNullImage();
 }
 
-void S_FlightSimulatorBMPReader::setErrorMessage(QString errorMessage)
+void S_FlightSimulatorBMPReader::setErrorMessage(const QString& errorMessage)
 {
     m_errorMessage = errorMessage;
 }
@@ -71,7 +71,7 @@ QString S_FlightSimulatorBMPReader::getErrorMessage()
     return m_errorMessage;
 }
 
-bool S_FlightSimulatorBMPReader::readImage(QString fileName)
+bool S_FlightSimulatorBMPReader::readImage(const QString& fileName)
 {
     setFileName(fileName);
     return startRead();
@@ -97,6 +97,7 @@ bool S_FlightSimulatorBMPReader::startRead()
     QFile bmp_file(m_fileName);
     if(!bmp_file.exists())
     {
+//        qDebug() << m_fileName;
         setErrorMessage(tr("File not exists"));
         return false;
     }

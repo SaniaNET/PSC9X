@@ -5,9 +5,9 @@
 #include "S_FlightSimulatorBMPReader.h"
 #include <QPainter>
 #include <QTextStream>
-//#include <QDebug>
+#include <QList>
 
-S_FlightSimulatorTile::S_FlightSimulatorTile(QString tileName, QObject *parent) :
+S_FlightSimulatorTile::S_FlightSimulatorTile(const QString& tileName, QObject *parent) :
     QObject(parent)
 {
     m_tileName = tileName;
@@ -63,27 +63,36 @@ void S_FlightSimulatorTile::calculateCoordinates()
         m_lonRight = 180;
     }
 
+    char tileNameChar;
+    double lonMid;
+    double latMid;
     for(int i = 2; i < m_tileNameLength; ++i)
     {
-        QChar tileNameChar = m_tileName[i];
+        tileNameChar = m_tileName[i].toLatin1();
 
-        double lonMid = (m_lonLeft + m_lonRight) / 2.0;
-        if(tileNameChar == '0' || tileNameChar == QChar('2'))
+        lonMid = (m_lonLeft + m_lonRight) / 2.0;
+        if(tileNameChar == '0' || tileNameChar == '2')
             m_lonRight = lonMid;
         else
             m_lonLeft = lonMid;
 
-        double latMid = (m_latDown + m_latUp) / 2.0;
-        if(tileNameChar == QChar('2') || tileNameChar == QChar('3'))
+        latMid = (m_latDown + m_latUp) / 2.0;
+        if(tileNameChar == '2' || tileNameChar == '3')
             m_latUp = latMid;
         else
             m_latDown = latMid;
     }
 }
 
-void S_FlightSimulatorTile::setFileName(QString fileName)
+void S_FlightSimulatorTile::calculateSeasonMonths(S_BuilderThread* builderThread, S_Util::SeasonVariation season)
 {
-    m_fileName = fileName;
+    m_seasonsMonths[season] = builderThread->getSeasonMonths(m_tileName, season);
+}
+
+void S_FlightSimulatorTile::setFileName(const QString& fileName, const S_Util::SeasonVariation seasonVariation)
+{
+    m_fileNames[seasonVariation] = fileName;
+    setContainsSeasonVariation(seasonVariation);
 }
 
 QString S_FlightSimulatorTile::getTileName()
@@ -91,9 +100,9 @@ QString S_FlightSimulatorTile::getTileName()
     return m_tileName;
 }
 
-QString S_FlightSimulatorTile::getFileName()
+QString S_FlightSimulatorTile::getFileName(const S_Util::SeasonVariation seasonVariation)
 {
-    return m_fileName;
+    return (m_fileNames.contains(seasonVariation) ? m_fileNames[seasonVariation] : QString());
 }
 
 bool S_FlightSimulatorTile::saveDestinationTile(S_BuilderThread* builderThread, S_FlightSimulatorTileParameters& parameters)
@@ -104,14 +113,27 @@ bool S_FlightSimulatorTile::saveDestinationTile(S_BuilderThread* builderThread, 
 
     S_TileDescriptionMapMap destinationImagesMap;
 
-    S_FlightSimulatorTileInternalParameters internalParameters;
-    internalParameters.destinationTileFolder = destinationTileFolder;
-    internalParameters.destinationImagesMap = &destinationImagesMap;
+    { // Block
+        S_Image image;
+        S_FlightSimulatorTileInternalParameters internalParameters;
+        foreach(S_Util::SeasonVariation seasonVariation, S_Util::SeasonsVariations)
+        {
+            if(builderThread->breakConversion())
+                break;
 
-    S_Image image = getImage(builderThread, parameters, internalParameters);
-    if(!image.isNull())
-    {
-        saveImage(builderThread, internalParameters, image);
+            if(getContainsSeasonVariation(seasonVariation))
+            {
+                internalParameters.destinationTileFolder = destinationTileFolder;
+                internalParameters.destinationImagesMap = &destinationImagesMap;
+                internalParameters.seasonVariation = seasonVariation;
+
+                image = getImage(builderThread, parameters, internalParameters);
+                if(!image.isNull())
+                {
+                    saveImage(builderThread, internalParameters, image);
+                }
+            }
+        }
     }
 
     if(builderThread->breakConversion())
@@ -157,7 +179,7 @@ bool S_FlightSimulatorTile::saveDestinationTile(S_BuilderThread* builderThread, 
                 infFileStream << "ulyMap = " << QString::number(tileDescription.ulyMap, 'g', 25) << "\n";
                 infFileStream << "xDim = " << QString::number(xDim, 'f', 18 + imageSizeMultiplicity) << "\n";
                 infFileStream << "yDim = " << QString::number(yDim, 'f', 20 + imageSizeMultiplicity) << "\n";
-                infFileStream << "Variation = All" << "\n";
+                infFileStream << "Variation = " << tileDescription.tileSeasonVariation << "\n";
                 infFileStream << "PixelIsPoint = 0" << "\n";
                 if(!tileDescription.imageIsOpaque)
                 {
@@ -203,7 +225,7 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
 
     if(m_qmidLevel == 15)
     {
-        S_FlightSimulatorBMPReader flightSimulatorBMPReader(m_fileName);
+        S_FlightSimulatorBMPReader flightSimulatorBMPReader(getFileName(internalParameters.seasonVariation));
         S_Image image;
         bool imageCompletelyTransparent = false;
         if(flightSimulatorBMPReader.readImage())
@@ -250,6 +272,10 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
             else
                 builderThread->emitSignalAppendLogText(tr("Tile \"%1\" debug painting begin error. Pass painting.").arg(m_tileName));
         }
+
+        if(!image.isNull())
+            image.setSeasonMonths(m_seasonsMonths[internalParameters.seasonVariation]);
+
         return image;
     }
 
@@ -261,6 +287,10 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
     int allFourImagesIsOpaque = -1;
     bool allFourImagesIsOpaqueSame = false;
 
+    bool allFourImagesSeasonsMonthsIsSet = false;
+    S_IntVector allFourImagesSeasonsMonths;
+    bool allFourImagesSeasonsMonthsSame = false;
+
     bool childImageSaved = false;
 
     for(int i = 0; i < 4; ++i)
@@ -269,7 +299,7 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
             break;
 
         QString childTileName = m_tileName + QString::number(i);
-        if(childTiles.contains(childTileName))
+        if(childTiles.contains(childTileName) && childTiles[childTileName]->getContainsSeasonVariation(internalParameters.seasonVariation))
         {
             fourImages[i] = childTiles[childTileName]->getImage(builderThread, parameters, internalParameters);
             if(!fourImages[i].isNull())
@@ -291,6 +321,16 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
                 }
                 else if(allFourImagesIsOpaque != tmp_ImageIsOpaque)
                     allFourImagesIsOpaqueSame = false;
+
+                if(!allFourImagesSeasonsMonthsIsSet)
+                {
+                    allFourImagesSeasonsMonthsIsSet = true;
+                    allFourImagesSeasonsMonths = fourImages[i].getSeasonMonths();
+                    allFourImagesSeasonsMonthsSame = true;
+                }
+                else if(allFourImagesSeasonsMonths != fourImages[i].getSeasonMonths())
+                    allFourImagesSeasonsMonthsSame = false;
+
             }
             else if(fourImages[i].isImageSaved())
             {
@@ -302,10 +342,12 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
     if(builderThread->breakConversion())
         return S_Image();
 
+    int imageSizeMultiplicity = 15 - m_qmidLevel;
     int imageSideSize = (256 << (15 - m_qmidLevel));
     bool allFourImagesOk;
     if(allFourImagesSizeMultiplicitySame)
     {
+        imageSizeMultiplicity += allFourImagesSizeMultiplicity;
         imageSideSize <<= allFourImagesSizeMultiplicity;
         allFourImagesOk = true;
     }
@@ -313,11 +355,16 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
     {
         allFourImagesOk = false;
     }
+
+    if(allFourImagesOk && allFourImagesSeasonsMonthsIsSet && !allFourImagesSeasonsMonthsSame)
+        allFourImagesOk = false;
+
     int imageHalfSideSize = (imageSideSize >> 1);
 
     bool imageIsOpaque = (allFourImagesIsOpaqueSame && allFourImagesIsOpaque == 1);
 
-    if(imageSideSize > parameters.imageMaxSize)
+//    if(imageSideSize > parameters.imageMaxSize) // TODO m_imageMaxSizeMultiplicity
+    if(imageSizeMultiplicity > parameters.imageMaxSizeMultiplicity)
         allFourImagesOk = false; // Save image if big
 
     for(int i = 0; i < 4; ++i)
@@ -329,10 +376,22 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
         {
             if(parameters.singleDestinationImage && !childImageSaved)
             {
-                QImage tmp_image = QImage(imageHalfSideSize, imageHalfSideSize, QImage::Format_ARGB32);
+                QImage tmp_image(imageHalfSideSize, imageHalfSideSize, QImage::Format_ARGB32);
                 tmp_image.fill(qRgba(0, 0, 0, 0));
 
-                fourImages[i] = S_Image(tmp_image, false, true, (allFourImagesSizeMultiplicitySame ? allFourImagesSizeMultiplicity : 0));
+                S_Image& image = fourImages[i];
+                image = S_Image(tmp_image, false, true, (allFourImagesSizeMultiplicitySame ? allFourImagesSizeMultiplicity : 0));
+                QString childTileName = m_tileName + QString::number(i);
+                image.setSeasonMonths(builderThread->getSeasonMonths(childTileName, internalParameters.seasonVariation));
+
+                if(!allFourImagesSeasonsMonthsIsSet)
+                {
+                    allFourImagesSeasonsMonthsIsSet = true;
+                    allFourImagesSeasonsMonths = image.getSeasonMonths();
+                }
+                else if(allFourImagesSeasonsMonths != image.getSeasonMonths())
+                    allFourImagesOk = false;
+
                 imageIsOpaque = false;
             }
             else
@@ -379,7 +438,10 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
         if(builderThread->breakConversion())
             return S_Image();
 
-        return S_Image(image, imageIsOpaque, false, allFourImagesSizeMultiplicity);
+        S_Image returnImage(image, imageIsOpaque, false, allFourImagesSizeMultiplicity);
+        returnImage.setSeasonMonths(allFourImagesSeasonsMonths);
+
+        return returnImage;
     }
     else
     {
@@ -399,7 +461,7 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
     }
 }
 
-void S_FlightSimulatorTile::saveImage(S_BuilderThread* builderThread, S_FlightSimulatorTileInternalParameters& internalParameters, S_Image image)
+void S_FlightSimulatorTile::saveImage(S_BuilderThread* builderThread, S_FlightSimulatorTileInternalParameters& internalParameters, S_Image& image)
 {
     if(builderThread->breakConversion())
         return;
@@ -408,17 +470,39 @@ void S_FlightSimulatorTile::saveImage(S_BuilderThread* builderThread, S_FlightSi
     if(!dir.exists(internalParameters.destinationTileFolder))
         dir.mkpath(internalParameters.destinationTileFolder); // TODO ERR
 
-    if(image.getImage().save(internalParameters.destinationTileFolder + m_tileName + ".tif", "TIFF", 100))
+    QString tileSeasonVariation;
+    if(S_Util::SeasonsMap.keys().contains(internalParameters.seasonVariation))
+        tileSeasonVariation = S_Util::getCompactMonthsString(image.getSeasonMonths());
+    else if(internalParameters.seasonVariation == S_Util::SeasonVariation_LightMap)
+        tileSeasonVariation = "LightMap";
+
+    QString fileNameSuffix = S_Util::SeasonsVariationsNamesMap.key(internalParameters.seasonVariation).toUpper();
+
+    QString baseFileName = m_tileName + "_" + fileNameSuffix;
+
+    if(image.getImagePointer()->save(internalParameters.destinationTileFolder + baseFileName + ".tif", "TIFF", 100))
     {
         int imageSizeMultiplicity = image.getImageSizeMultiplicity();
 
-        S_TileDescription& tileDescription = (*(internalParameters.destinationImagesMap))[imageSizeMultiplicity][m_tileName];
-        tileDescription.tileName = m_tileName;
+        S_TileDescription& tileDescription = (*(internalParameters.destinationImagesMap))[imageSizeMultiplicity][baseFileName];
+        tileDescription.tileName = baseFileName;
         tileDescription.ulxMap = m_lonLeft;
         tileDescription.ulyMap = m_latUp;
         tileDescription.imageSizeMultiplicity = imageSizeMultiplicity;
         tileDescription.imageIsOpaque = image.isImageOpaque();
+        tileDescription.tileSeasonVariation = tileSeasonVariation;
     }
     else
         builderThread->emitSignalAppendLogText(tr("Tile \"%1\" save error.").arg(m_tileName));
+}
+
+bool S_FlightSimulatorTile::getContainsSeasonVariation(S_Util::SeasonVariation seasonVariation)
+{
+    return m_seasonsVariations.contains(seasonVariation);
+}
+
+void S_FlightSimulatorTile::setContainsSeasonVariation(S_Util::SeasonVariation seasonVariation)
+{
+    if(!m_seasonsVariations.contains(seasonVariation))
+        m_seasonsVariations.append(seasonVariation);
 }

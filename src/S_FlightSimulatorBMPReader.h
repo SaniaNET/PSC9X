@@ -21,8 +21,8 @@ public:
 
     explicit S_FlightSimulatorBMPReader(QObject *parent = 0);
     S_FlightSimulatorBMPReader();
-    S_FlightSimulatorBMPReader(QString fileName);
-    bool readImage(QString fileName);
+    S_FlightSimulatorBMPReader(const QString& fileName);
+    bool readImage(const QString& fileName);
     bool readImage();
     QString getErrorMessage();
     bool isImageOpaque();
@@ -31,8 +31,8 @@ public:
     ImageFormat getImageFormat();
 
 private:
-    void setFileName(QString fileName);
-    void setErrorMessage(QString errorMessage);
+    void setFileName(const QString& fileName);
+    void setErrorMessage(const QString& errorMessage);
     void setNullImage();
     bool startRead();
     bool continueRead(QDataStream& bmp_file_stream);

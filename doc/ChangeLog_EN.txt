@@ -1,6 +1,10 @@
 PSC9X - Photo Scenery Converter FS9 to FSX
 ==========================================
 
+Version 0.2
+- Added support of seasonal textures
+- Sceneries containing only summer textures now are compiled only in a day variation
+
 Version 0.07
 - Added possibility of drawing names of source tiles on the output image
 - Added possibility to specify the list of tiles-exceptions which don't need to be processed

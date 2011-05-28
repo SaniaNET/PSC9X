@@ -8,6 +8,7 @@
 #include "S_FlightSimulatorTile.h"
 #include "S_BuilderThread.h"
 #include <QMutex>
+#include "S_Util.h"
 
 namespace Ui {
     class S_FormMain;
@@ -22,9 +23,9 @@ public:
     ~S_FormMain();
 
     QString getSourceFolder();
-    void setSourceFolder(QString sourceFolder);
+    void setSourceFolder(const QString& sourceFolder);
     QString getDestinationFolder();
-    void setDestinationFolder(QString destinationFolder);
+    void setDestinationFolder(const QString& destinationFolder);
     int getBglQmidLevel();
     void setBglQmidLevel(int bglQmidLevel);
     int getCompressionQuality();
@@ -42,7 +43,9 @@ public:
     bool getDrawDebugLabels();
     void setDrawDebugLabels(bool drawDebugLabels);
     QString getExcludeTilesListFile();
-    void setExcludeTilesListFile(QString excludeTilesListFile);
+    void setExcludeTilesListFile(const QString& excludeTilesListFile);
+    S_IntVector getSeasonMonths(S_Util::SeasonVariation season);
+    void setSeasonMonths(S_Util::SeasonVariation season, S_IntVector& value);
 
     int getProgressBarValue();
 
@@ -95,9 +98,11 @@ private:
     QMutex* m_mainFormMutex;
     bool m_breakConversion;
 
-    QString selectFolder(QString dir, QString caption);
-    void applicationSettings(bool write);
+    QString selectFolder(const QString& dir, const QString& caption);
+    void applicationSettings(bool write, bool* seasonsMonthsIsSet = NULL);
     void clearMaps();
+
+    S_SeasonVariationIntVectorMap m_seasonsMonths;
 };
 
 #endif // S_FORMMAIN_H
