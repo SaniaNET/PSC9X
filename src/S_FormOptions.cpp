@@ -83,6 +83,8 @@ S_FormOptions::S_FormOptions(QWidget *parent) :
     }
 
     connect(m_signalMapper, SIGNAL(mapped(QObject*)), this, SLOT(seasonsMonthsCheckBoxClicked(QObject*)));
+
+
 }
 
 S_FormOptions::~S_FormOptions()

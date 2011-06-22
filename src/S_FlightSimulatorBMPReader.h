@@ -16,13 +16,14 @@ public:
         ImageFormat_Unknown,
         ImageFormat_DXT1,
         ImageFormat_DXT3,
-        ImageFormat_DXT5
+        ImageFormat_DXT5,
+        ImageFormat_Indexed8
     };
 
     explicit S_FlightSimulatorBMPReader(QObject *parent = 0);
     S_FlightSimulatorBMPReader();
-    S_FlightSimulatorBMPReader(const QString& fileName);
-    bool readImage(const QString& fileName);
+    S_FlightSimulatorBMPReader(const QString& fileName, bool verticalMirrorSourceTile);
+    bool readImage(const QString& fileName, bool verticalMirrorSourceTile);
     bool readImage();
     QString getErrorMessage();
     bool isImageOpaque();
@@ -31,7 +32,7 @@ public:
     ImageFormat getImageFormat();
 
 private:
-    void setFileName(const QString& fileName);
+    void setFileName(const QString& fileName, bool verticalMirrorSourceTile);
     void setErrorMessage(const QString& errorMessage);
     void setNullImage();
     bool startRead();
@@ -43,6 +44,7 @@ private:
     bool m_imageIsOpaque;
     bool m_imageIsTransparent;
     ImageFormat m_imageFormat;
+    bool m_verticalMirrorSourceTile;
 };
 
 #endif // S_FLIGHTSIMULATORBMPREADER_H

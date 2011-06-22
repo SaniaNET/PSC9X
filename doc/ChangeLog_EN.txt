@@ -1,19 +1,23 @@
 PSC9X - Photo Scenery Converter FS9 to FSX
 ==========================================
 
-Version 0.2
+Version 0.2.1 (22.06.2011)
+- Added possibility of conversion of the photosceneries containing 8-bit BMP-tiles
+- The error because of which the vertical reflection of initial tiles option didn't work is corrected
+
+Version 0.2 (28.05.2011)
 - Added support of seasonal textures
 - Sceneries containing only summer textures now are compiled only in a day variation
 
-Version 0.07
+Version 0.07 (12.05.2011)
 - Added possibility of drawing names of source tiles on the output image
 - Added possibility to specify the list of tiles-exceptions which don't need to be processed
 - Changed storage location of the program settings from %APPDATA %\Sania to the application directory
 
-Version 0.06
+Version 0.06 (06.05.2011)
 - Added support of source tiles with resolution exceeding 256x256
 - Changed unit of measure of the size of output BGL-files from LOD to QMID Level (QMID = LOD + 2)
 - Added possibility of saving of output tiles of any level
 
-Version 0.05
+Version 0.05 (03.05.2011)
 - First public release

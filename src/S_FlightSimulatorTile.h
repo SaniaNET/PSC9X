@@ -40,6 +40,7 @@ struct S_FlightSimulatorTileParameters
     bool passBrokenTiles;
     int imageMaxSizeMultiplicity;
     bool drawDebugLabels;
+    bool verticalMirrorSourceTiles;
 };
 
 //

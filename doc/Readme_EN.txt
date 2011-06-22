@@ -1,5 +1,5 @@
-PSC9X - Photo Scenery Converter FS9 to FSX v0.2
-===============================================
+PSC9X - Photo Scenery Converter FS9 to FSX v0.2.1
+=================================================
 
 The utility "Photo Scenery Converter FS9 to FSX" is intended for conversion of the photosceneries created initially for FS9 to the native FSX format.
 Usage of the given utility increases load time speed of the scenery and increases loading speed textures during flight. Problem of black edges of coast lines are solved after conversion.
@@ -8,7 +8,7 @@ For usage of the given utility it is necessary installed FSX SDK, or, at least, 
 
 Restrictions of the given version:
 ----------------------------------
-- are supported only MSFS BMP-tiles with DXT1, DXT3, DXT5 compression;
+- are supported only MSFS BMP-tiles with DXT1, DXT3, DXT5 compression and 8-bit indexed BMP-tiles;
 - not all exceptional situations are processed.
 
 Lacks:

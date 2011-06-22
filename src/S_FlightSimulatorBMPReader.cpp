@@ -6,6 +6,9 @@
 #define S_MAKE_WORD(A, B) (A | (B << 8))
 #define S_MAKE_DWORD(A, B, C, D) (A | (B << 8) | (C << 16) | (D << 24))
 
+// old Windows/OS2 BMP size
+#define S_BMP_OLD 12
+
 struct S_BMP_FILEHEADER { // BMP file header
     quint16 bfType;     // "BM"
     quint32 bfSize;       // size of file
@@ -46,19 +49,20 @@ S_FlightSimulatorBMPReader::S_FlightSimulatorBMPReader(QObject *parent) : QObjec
 
 S_FlightSimulatorBMPReader::S_FlightSimulatorBMPReader()
 {
-    setFileName("");
+    setFileName("", false);
 }
 
-S_FlightSimulatorBMPReader::S_FlightSimulatorBMPReader(const QString& fileName)
+S_FlightSimulatorBMPReader::S_FlightSimulatorBMPReader(const QString& fileName, bool verticalMirrorSourceTile)
 {
-    setFileName(fileName);
+    setFileName(fileName, verticalMirrorSourceTile);
 }
 
-void S_FlightSimulatorBMPReader::setFileName(const QString& fileName)
+void S_FlightSimulatorBMPReader::setFileName(const QString& fileName, bool verticalMirrorSourceTile)
 {
     m_fileName = fileName;
     setErrorMessage("");
     setNullImage();
+    m_verticalMirrorSourceTile = verticalMirrorSourceTile;
 }
 
 void S_FlightSimulatorBMPReader::setErrorMessage(const QString& errorMessage)
@@ -71,9 +75,9 @@ QString S_FlightSimulatorBMPReader::getErrorMessage()
     return m_errorMessage;
 }
 
-bool S_FlightSimulatorBMPReader::readImage(const QString& fileName)
+bool S_FlightSimulatorBMPReader::readImage(const QString& fileName, bool verticalMirrorSourceTile)
 {
-    setFileName(fileName);
+    setFileName(fileName, verticalMirrorSourceTile);
     return startRead();
 }
 
@@ -111,7 +115,21 @@ bool S_FlightSimulatorBMPReader::startRead()
     bmp_file_stream.setByteOrder(QDataStream::LittleEndian);
     bool result = continueRead(bmp_file_stream);
     bmp_file.close();
-    if(!result) { m_imageFormat = ImageFormat_Invalid; }
+//    if(!result)
+//    {
+//        sdf
+//        QImage tmpImage(m_fileName, "BMP");
+
+//        if(tmpImage.isNull())
+//        {
+//            qDebug() << m_fileName << " - Null";
+//        }
+//        else
+//            qDebug() << m_fileName << " F " << tmpImage.format() << " A " << tmpImage.hasAlphaChannel();
+
+
+//        m_imageFormat = ImageFormat_Invalid;
+//    }
     return result;
 }
 
@@ -158,84 +176,181 @@ bool S_FlightSimulatorBMPReader::continueRead(QDataStream& bmp_file_stream)
     int compressed_image_size = pixels_count;
 
     int flags = 0;
-    bool vertical_mirror = false;
+    bool vertical_mirror = m_verticalMirrorSourceTile;
+    bool imageIsDxt = false;
     if(bmp_info_header.biCompression == S_MAKE_DWORD('D', 'X', 'T', '1'))
     {
         flags = squish::kDxt1;
         compressed_image_size >>= 1;
         vertical_mirror = !vertical_mirror;
         m_imageFormat = ImageFormat_DXT1;
+        imageIsDxt = true;
+//        qDebug() << m_fileName << " DXT1";
     }
     else if(bmp_info_header.biCompression == S_MAKE_DWORD('D', 'X', 'T', '3'))
     {
         flags = squish::kDxt3;
         vertical_mirror = !vertical_mirror;
         m_imageFormat = ImageFormat_DXT3;
+        imageIsDxt = true;
+//        qDebug() << m_fileName << " DXT3";
     }
     else if(bmp_info_header.biCompression == S_MAKE_DWORD('D', 'X', 'T', '5'))
     {
         flags = squish::kDxt5;
         vertical_mirror = !vertical_mirror;
         m_imageFormat = ImageFormat_DXT5;
+        imageIsDxt = true;
+//        qDebug() << m_fileName << " DXT4";
     }
-    else
+    else if(bmp_info_header.biCompression == 0 && bmp_info_header.biBitCount == 8)
+    {
+//        vertical_mirror = !vertical_mirror;
+//        qDebug() << m_fileName << " 8-BIT";
+        m_imageFormat = ImageFormat_Indexed8;
+    }
+    else if(bmp_info_header.biCompression != 0 || bmp_info_header.biBitCount != 8)
     {
         setErrorMessage(tr("Unsupported image compression type"));
         return false;
     }
 
-    // Read BMP FSX header
-    S_BMP_FSXHEADER bmp_fsx_header;
-    bmp_file_stream >> bmp_fsx_header.Format >> bmp_fsx_header.Version >> bmp_fsx_header.Reserved1 >> \
-                       bmp_fsx_header.Alpha >> bmp_fsx_header.Reserved2 >> bmp_fsx_header.Reserved3 >> \
-                       bmp_fsx_header.HasBorder >> bmp_fsx_header.NbMips >> bmp_fsx_header.Reserved4;
-    if(bmp_file_stream.status() != QDataStream::Ok)
-    {
-        setErrorMessage(tr("BMP FSX header reading error"));
-        return false;
-    }
-
-    if (bmp_fsx_header.Format != S_MAKE_DWORD('F', 'S', '7', '0'))
-    {
-        setErrorMessage(tr("Unsupported BMP format"));
-        return false;
-    }
-    if (bmp_fsx_header.Version != 20)
-    {
-        setErrorMessage(tr("Unsupported BMP version"));
-        return false;
-    }
-
-    if(bmp_file_header.bfOffBits > 73) // Three headers 14 + 40 + 19
-        bmp_file_stream.skipRawData(bmp_file_header.bfOffBits - 73);
-    else if(bmp_file_header.bfOffBits < 73)
-    {
-        setErrorMessage(tr("BMP offset to the bitmap bits is incorrect"));
-        return false;
-    }
-
-    char* compressed_data = new char[compressed_image_size];
-    if(bmp_file_stream.readRawData(compressed_data, compressed_image_size) != compressed_image_size)
-    {
-        delete compressed_data;
-        setErrorMessage(tr("Compressed image reading error"));
-        return false;
-    }
-
-    uchar* data = new uchar[pixels_count << 2];
-    squish::DecompressImage(data, width, height, compressed_data, flags);
-    delete compressed_data;
-
     quint32 width_pow_of_2 = 0;
-    quint32 tmp_width = 1;
-    while(tmp_width < width)
-    {
-        tmp_width <<= 1;
-        width_pow_of_2++;
+    bool is_width_pow_of_2;
+    { // Block
+        quint32 tmp_width = 1;
+        while(tmp_width < width)
+        {
+            tmp_width <<= 1;
+            width_pow_of_2++;
+        }
+        is_width_pow_of_2 = (tmp_width == width);
     }
-    bool is_width_pow_of_2 = (tmp_width == width);
 
     quint32 height_minus_1 = height - 1;
+
+    uchar* data;
+    static const char* bmp_offset_is_incorrect = QT_TR_NOOP("BMP offset to the bitmap bits is incorrect");
+    if(imageIsDxt) // DXT1, DXT3, DXT5
+    {
+        // Read BMP FSX header
+        S_BMP_FSXHEADER bmp_fsx_header;
+        bmp_file_stream >> bmp_fsx_header.Format >> bmp_fsx_header.Version >> bmp_fsx_header.Reserved1 >> \
+                           bmp_fsx_header.Alpha >> bmp_fsx_header.Reserved2 >> bmp_fsx_header.Reserved3 >> \
+                           bmp_fsx_header.HasBorder >> bmp_fsx_header.NbMips >> bmp_fsx_header.Reserved4;
+        if(bmp_file_stream.status() != QDataStream::Ok)
+        {
+            setErrorMessage(tr("FS BMP header reading error"));
+            return false;
+        }
+
+        if (bmp_fsx_header.Format != S_MAKE_DWORD('F', 'S', '7', '0'))
+        {
+            setErrorMessage(tr("Unsupported FS BMP format"));
+            return false;
+        }
+        if (bmp_fsx_header.Version != 20)
+        {
+            setErrorMessage(tr("Unsupported FS BMP version"));
+            return false;
+        }
+
+        if(bmp_file_header.bfOffBits > 73) // Three headers 14 + 40 + 19
+            bmp_file_stream.skipRawData(bmp_file_header.bfOffBits - 73);
+        else if(bmp_file_header.bfOffBits < 73)
+        {
+            setErrorMessage(tr(bmp_offset_is_incorrect));
+            return false;
+        }
+
+        char* compressed_data = new char[compressed_image_size];
+        if(bmp_file_stream.readRawData(compressed_data, compressed_image_size) != compressed_image_size)
+        {
+            delete compressed_data;
+            setErrorMessage(tr("Compressed image reading error"));
+            return false;
+        }
+
+        data = new uchar[pixels_count << 2];
+        squish::DecompressImage(data, width, height, compressed_data, flags);
+        delete compressed_data;
+    }
+    else // Indexed 8
+    {
+        int ncols = bmp_info_header.biClrUsed ? bmp_info_header.biClrUsed : 1 << bmp_info_header.biBitCount;
+        if (ncols > 256) // sanity check - don't run out of mem if color table is broken
+        {
+            setErrorMessage(tr("8-bit BMP image color table is broken"));
+            return false;
+        }
+
+        int color_table_size = (ncols << 2);
+        uchar* color_table = new uchar[color_table_size];
+        if(bmp_file_stream.readRawData((char*)color_table, color_table_size) != color_table_size)
+        {
+            delete color_table;
+            setErrorMessage(tr("Image color table reading error"));
+            return false;
+        }
+        quint32 offsetToData = 14 + 40 + color_table_size;
+
+        if(bmp_file_header.bfOffBits > offsetToData) // Two headers 14 + 40 + Color Table
+            bmp_file_stream.skipRawData(bmp_file_header.bfOffBits - offsetToData);
+        else if(bmp_file_header.bfOffBits < offsetToData)
+        {
+            delete color_table;
+            setErrorMessage(tr(bmp_offset_is_incorrect));
+            return false;
+        }
+
+        // Scan color table for alpha channel
+        bool colorTableColorsIsOpaque = true;
+        for(int c = 0; c < ncols; ++c)
+            if(color_table[(c << 2) + 3] != 0)
+            {
+                colorTableColorsIsOpaque = false;
+                break;
+            }
+        if(colorTableColorsIsOpaque)
+            for(int c = 0; c < ncols; ++c)
+            {
+                uchar& alphaPointer = color_table[(c << 2) + 3];
+                alphaPointer = 0xFF - alphaPointer;
+            }
+
+        int padding = (width % 4);
+        if(padding != 0)
+            padding = 4 - padding;
+        int width_dword_aligned = width + (width % 4);
+        uchar* scan_line = new uchar[width_dword_aligned];
+        data = new uchar[pixels_count << 2];
+        for(quint32 y = 0; y < height; ++y)
+        {
+            if(bmp_file_stream.readRawData((char*)scan_line, width_dword_aligned) != width_dword_aligned)
+            {
+                delete color_table;
+                delete data;
+                delete scan_line;
+                setErrorMessage(tr("8-bit image reading error"));
+                return false;
+            }
+            for(quint32 x = 0; x < width; ++x)
+            {
+                quint32 color_index = scan_line[x];
+                color_index <<= 2;
+                quint32 pixel_offset = ((x + (is_width_pow_of_2 ? y << width_pow_of_2 : y * width)) << 2);
+                data[pixel_offset] = color_table[color_index + 2];
+                data[pixel_offset + 1] = color_table[color_index + 1];
+                data[pixel_offset + 2] = color_table[color_index];
+                data[pixel_offset + 3] = color_table[color_index + 3];
+//                qDebug() << "RGBA " << color_table[color_index + 2] << " " << color_table[color_index + 1] << " " << color_table[color_index + 0] << " " << color_table[color_index + 3];
+            }
+
+        }
+
+        delete color_table;
+        delete scan_line;
+    }
 
     m_image = QImage(width, height, QImage::Format_ARGB32);
     m_imageIsOpaque = true;
@@ -246,9 +361,14 @@ bool S_FlightSimulatorBMPReader::continueRead(QDataStream& bmp_file_stream)
         {
             quint32 pixel_offset = ((x + (is_width_pow_of_2 ? y << width_pow_of_2 : y * width)) << 2);
             uchar alpha_value = data[pixel_offset + 3];
-            m_image.setPixel(x, (vertical_mirror ? height_minus_1 - y : y ), qRgba(data[pixel_offset], data[pixel_offset + 1], data[pixel_offset + 2], alpha_value));
+            m_image.setPixel(x, (vertical_mirror ? height_minus_1 - y : y), qRgba(data[pixel_offset], data[pixel_offset + 1], data[pixel_offset + 2], alpha_value));
+//            m_image.setPixel(x, (vertical_mirror ? height_minus_1 - y : y ), qRgba(data[pixel_offset], data[pixel_offset + 1], data[pixel_offset + 2], alpha_value));
+//            if(alpha_value == 0x00)
+//                m_image.setPixel(x, (vertical_mirror ? height_minus_1 - y : y ), qRgba(127, 127, 127, alpha_value));
+//            else
+//                m_image.setPixel(x, (vertical_mirror ? height_minus_1 - y : y ), qRgba(data[pixel_offset], data[pixel_offset + 1], data[pixel_offset + 2], alpha_value));
 
-            if(m_imageIsOpaque && alpha_value != 0xff)
+            if(m_imageIsOpaque && alpha_value != 0xFF)
                 m_imageIsOpaque = false;
 
             if(m_imageIsTransparent && alpha_value != 0x00)

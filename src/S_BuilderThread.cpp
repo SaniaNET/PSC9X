@@ -241,6 +241,7 @@ void S_BuilderThread::run()
 //            parameters.imageMaxSize = (256 << m_imageMaxSizeMultiplicity);
             parameters.imageMaxSizeMultiplicity = m_imageMaxSizeMultiplicity;
             parameters.drawDebugLabels = m_drawDebugLabels;
+            parameters.verticalMirrorSourceTiles = m_verticalMirrorSourceTiles;
 
             if(tile->saveDestinationTile(this, parameters))
             {

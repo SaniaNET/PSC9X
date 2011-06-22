@@ -225,7 +225,7 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
 
     if(m_qmidLevel == 15)
     {
-        S_FlightSimulatorBMPReader flightSimulatorBMPReader(getFileName(internalParameters.seasonVariation));
+        S_FlightSimulatorBMPReader flightSimulatorBMPReader(getFileName(internalParameters.seasonVariation), parameters.verticalMirrorSourceTiles);
         S_Image image;
         bool imageCompletelyTransparent = false;
         if(flightSimulatorBMPReader.readImage())
@@ -266,7 +266,18 @@ S_Image S_FlightSimulatorTile::getImage(S_BuilderThread* builderThread, S_Flight
 
             if(p.begin(imagePointer))
             {
-                p.drawText(25, imagePointer->height() / 2 - 10, imagePointer->width() - 25, 20, Qt::AlignCenter, m_tileName);
+                S_FlightSimulatorBMPReader::ImageFormat imageFormat = flightSimulatorBMPReader.getImageFormat();
+                QString imageFormatString;
+                switch(imageFormat)
+                {
+                case S_FlightSimulatorBMPReader::ImageFormat_DXT1: imageFormatString = "DXT1"; break;
+                case S_FlightSimulatorBMPReader::ImageFormat_DXT3: imageFormatString = "DXT3"; break;
+                case S_FlightSimulatorBMPReader::ImageFormat_DXT5: imageFormatString = "DXT5"; break;
+                case S_FlightSimulatorBMPReader::ImageFormat_Indexed8: imageFormatString = "8BIT"; break;
+                default: imageFormatString = "UNKNOWN"; break;
+                }
+
+                p.drawText(25, imagePointer->height() / 2 - 10, imagePointer->width() - 25, 20, Qt::AlignCenter, m_tileName + " " + imageFormatString);
                 p.end();
             }
             else

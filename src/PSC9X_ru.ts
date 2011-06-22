@@ -14,27 +14,27 @@
         <translation type="unfinished">Шаг 1 из 2. Сканирование каталога исходников...</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="118"/>
+        <location filename="S_BuilderThread.cpp" line="124"/>
         <source>Months for season &quot;%1&quot; is not selected. Season is passed.</source>
         <translation type="unfinished">Месяцы для сезона &quot;%1&quot; не выбраны. Сезон пропущен.</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="220"/>
+        <location filename="S_BuilderThread.cpp" line="228"/>
         <source>Step 2 of 2. Build images...</source>
         <translation type="unfinished">Шаг 2 из 2. Построение изображений...</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="239"/>
+        <location filename="S_BuilderThread.cpp" line="248"/>
         <source>Tile &quot;%1&quot; saved.</source>
         <translation type="unfinished">Тайл &quot;%1&quot; сохранен.</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="250"/>
+        <location filename="S_BuilderThread.cpp" line="259"/>
         <source>Conversion complete</source>
         <translation type="unfinished">Конвертация завершена</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="291"/>
+        <location filename="S_BuilderThread.cpp" line="300"/>
         <source>Break.</source>
         <translation type="unfinished">Прерывание.</translation>
     </message>
@@ -42,62 +42,77 @@
 <context>
     <name>S_FlightSimulatorBMPReader</name>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="101"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="105"/>
         <source>File not exists</source>
         <translation type="unfinished">Файл не существует</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="106"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="110"/>
         <source>File opening error</source>
         <translation type="unfinished">Ошибка открытия файла</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="126"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="144"/>
         <source>BMP file header reading error</source>
         <translation type="unfinished">Ошибка чтения заголовка BMP файла</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="132"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="150"/>
         <source>File is not BMP file</source>
         <translation type="unfinished">Файл не является BMP файлом</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="145"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="163"/>
         <source>BMP info header reading error</source>
         <translation type="unfinished">Ошибка чтения информационного заголовка BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="150"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="168"/>
         <source>Unsupported BMP info header size</source>
         <translation type="unfinished">Неподдерживаемый размер информационного заголовка BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="183"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="214"/>
         <source>Unsupported image compression type</source>
         <translation type="unfinished">Неподдерживаемый тип сжатия изображения</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="194"/>
-        <source>BMP FSX header reading error</source>
-        <translation type="unfinished">Ошибка чтения FSX заголовка BMP</translation>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="283"/>
+        <source>8-bit BMP image color table is broken</source>
+        <translation type="unfinished">Таблица цветов 8-битного BMP изображения повреждена</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="200"/>
-        <source>Unsupported BMP format</source>
-        <translation type="unfinished">Неподдерживаемый формат BMP</translation>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="292"/>
+        <source>Image color table reading error</source>
+        <translation type="unfinished">Ошибка чтения таблицы цветов изображения</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="205"/>
-        <source>Unsupported BMP version</source>
-        <translation type="unfinished">Неподдерживаемая версия BMP</translation>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="334"/>
+        <source>8-bit image reading error</source>
+        <translation type="unfinished">Ошибка чтения 8-битного изображения</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="213"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="233"/>
         <source>BMP offset to the bitmap bits is incorrect</source>
         <translation type="unfinished">Некорректное смещение до битовой карты BMP</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorBMPReader.cpp" line="221"/>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="243"/>
+        <source>FS BMP header reading error</source>
+        <translation type="unfinished">Ошибка чтения заголовка FS BMP</translation>
+    </message>
+    <message>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="249"/>
+        <source>Unsupported FS BMP format</source>
+        <translation type="unfinished">Не поддерживаемый формат FS BMP</translation>
+    </message>
+    <message>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="254"/>
+        <source>Unsupported FS BMP version</source>
+        <translation type="unfinished">Не поддерживаемая версия FS BMP</translation>
+    </message>
+    <message>
+        <location filename="S_FlightSimulatorBMPReader.cpp" line="270"/>
         <source>Compressed image reading error</source>
         <translation type="unfinished">Ошибка чтения сжатого изображения</translation>
     </message>
@@ -120,17 +135,17 @@
         <translation type="unfinished">Ошибка чтения BMP тайла &quot;%1&quot;: </translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="273"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="284"/>
         <source>Tile &quot;%1&quot; debug painting begin error. Pass painting.</source>
         <translation type="unfinished">Ошибка начала отладочного рисования тайла &quot;%1&quot;. Пропускаем рисование.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="412"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="423"/>
         <source>Tile &quot;%1&quot; painting begin error.</source>
         <translation type="unfinished">Ошибка начала рисования тайла &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="496"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="507"/>
         <source>Tile &quot;%1&quot; save error.</source>
         <translation type="unfinished">Ошибка сохранения тайла &quot;%1&quot;.</translation>
     </message>
@@ -145,8 +160,7 @@
     </message>
     <message>
         <location filename="S_FormAbout.ui" line="20"/>
-        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.2</source>
-        <oldsource>PSC9X - Photo Scenery Converter FS9 to FSX v0.07</oldsource>
+        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.2.1</source>
         <translation type="unfinished"></translation>
     </message>
     <message utf8="true">
@@ -387,12 +401,12 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished">Сезон</translation>
     </message>
     <message>
-        <location filename="S_FormOptions.cpp" line="152"/>
+        <location filename="S_FormOptions.cpp" line="154"/>
         <source>Open exclude tiles list file</source>
         <translation type="unfinished">Открыть файл списка тайлов исключений</translation>
     </message>
     <message>
-        <location filename="S_FormOptions.cpp" line="154"/>
+        <location filename="S_FormOptions.cpp" line="156"/>
         <source>Text documents (*.txt)</source>
         <translation type="unfinished">Текстовые документы (*.txt)</translation>
     </message>
