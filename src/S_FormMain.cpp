@@ -10,11 +10,18 @@
 
 //#include <QDebug>
 
+#include <QLocale>
+
+#include <QStyleFactory>
+
 S_FormMain::S_FormMain(QApplication* app, QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::S_FormMain)
 {
     m_app = app;
+
+    m_localeRussian = "ru_RU";
+
     ui->setupUi(this);
 
     // Defaults
@@ -25,6 +32,9 @@ S_FormMain::S_FormMain(QApplication* app, QWidget *parent) :
     m_imageMaxSizeMultiplicity = 5;
     m_drawDebugLabels = false;
 
+    m_resampleDestinationFiles = false;
+    m_resampleVersion = S_Util::ResampleVersion_Xpack;
+
 //    m_seasonsMonths.insert(S_Util::SeasonVariation_Spring, S_IntVector());
 //    m_seasonsMonths.insert(S_Util::SeasonVariation_Summer, S_IntVector());
 //    m_seasonsMonths.insert(S_Util::SeasonVariation_Fall, S_IntVector());
@@ -33,7 +43,11 @@ S_FormMain::S_FormMain(QApplication* app, QWidget *parent) :
 
     bool seasonsMonthsIsSet = false;
 
+    m_currentLocaleName = QLocale::system().name();
+
     applicationSettings(false, &seasonsMonthsIsSet);
+
+    setTranslator(m_currentLocaleName);
 
     if(!seasonsMonthsIsSet)
     {
@@ -43,9 +57,33 @@ S_FormMain::S_FormMain(QApplication* app, QWidget *parent) :
     }
 
     m_builderThread = NULL;
+    m_resamplerThread = NULL;
 
     m_mainFormMutex = new QMutex();
 
+    // Styles
+    m_styleActionSignalMapper = new QSignalMapper(this);
+
+    foreach(QString key, QStyleFactory::keys())
+    {
+        QAction* styleAction = new QAction(this);
+
+        styleActionMap.insert(key, styleAction);
+
+        connect(styleAction, SIGNAL(triggered()), m_styleActionSignalMapper, SLOT(map()));
+
+//        QString* sender = new QString(key);
+
+        m_styleActionSignalMapper->setMapping(styleAction, (QObject*)(new QString(key)));
+
+        styleAction->setText(key);
+        styleAction->setCheckable(true);
+        ui->menu_File_Style->addAction(styleAction);
+    }
+
+    connect(m_styleActionSignalMapper, SIGNAL(mapped(QObject*)), this, SLOT(actionStyleTiggered(QObject*)));
+
+    markCurrentStyleAction();
 }
 
 S_FormMain::~S_FormMain()
@@ -57,6 +95,11 @@ S_FormMain::~S_FormMain()
 //    clearMaps();
 
     delete ui;
+}
+
+void S_FormMain::actionStyleTiggered(QObject* object)
+{
+    setCurrentStyle(*((QString*)object));
 }
 
 void S_FormMain::applicationSettings(bool write, bool* seasonsMonthsIsSet)
@@ -137,6 +180,29 @@ void S_FormMain::applicationSettings(bool write, bool* seasonsMonthsIsSet)
     else if(settings.contains(settingsKey))
         setExcludeTilesListFile(settings.value(settingsKey).toString());
 
+    settingsKey = "Options/ResampleDestinationFiles";
+    if(write)
+        settings.setValue(settingsKey, getResampleDestinationFiles());
+    else if(settings.contains(settingsKey))
+        setResampleDestinationFiles(settings.value(settingsKey).toBool());
+
+    settingsKey = "Options/ResampleVersion";
+    if(write)
+    {
+        foreach(QString resampleVersionString, S_Util::ResampleVersionMap.keys())
+            if(S_Util::ResampleVersionMap[resampleVersionString] == getResampleVersion())
+            {
+                settings.setValue(settingsKey, resampleVersionString);
+                break;
+            }
+    }
+    else if(settings.contains(settingsKey))
+    {
+        QString resampleVersionString = settings.value(settingsKey).toString();
+        if(S_Util::ResampleVersionMap.keys().contains(resampleVersionString))
+            setResampleVersion(S_Util::ResampleVersionMap[resampleVersionString]);
+    }
+
     { // Block
         S_IntVector usedMonths;
 
@@ -164,6 +230,18 @@ void S_FormMain::applicationSettings(bool write, bool* seasonsMonthsIsSet)
             }
         }
     }
+
+    settingsKey = "Misc/Style";
+    if(write)
+        settings.setValue(settingsKey, getCurrentStyle());
+    else if(settings.contains(settingsKey))
+        setCurrentStyle(settings.value(settingsKey).toString());
+
+    settingsKey = "Misc/Locale";
+    if(write)
+        settings.setValue(settingsKey, m_currentLocaleName);
+    else if(settings.contains(settingsKey))
+        m_currentLocaleName = settings.value(settingsKey).toString();
 
     if(write)
         settings.sync();
@@ -292,6 +370,28 @@ void S_FormMain::setExcludeTilesListFile(const QString& excludeTilesListFile)
         m_excludeTilesListFile = excludeTilesListFile;
 }
 
+bool S_FormMain::getResampleDestinationFiles()
+{
+    return m_resampleDestinationFiles;
+}
+
+void S_FormMain::setResampleDestinationFiles(bool resampleDestinationFiles)
+{
+    if(getResampleDestinationFiles() != resampleDestinationFiles)
+        m_resampleDestinationFiles = resampleDestinationFiles;
+}
+
+S_Util::ResampleVersion S_FormMain::getResampleVersion()
+{
+    return m_resampleVersion;
+}
+
+void S_FormMain::setResampleVersion(S_Util::ResampleVersion resampleVersion)
+{
+    if(getResampleVersion() != resampleVersion)
+        m_resampleVersion = resampleVersion;
+}
+
 S_IntVector S_FormMain::getSeasonMonths(S_Util::SeasonVariation season)
 {
     return m_seasonsMonths[season];
@@ -317,8 +417,22 @@ void S_FormMain::setProgressBarValue(int value)
 //    m_app->processEvents();
 }
 
-// Get - Set <--
+QString S_FormMain::getCurrentStyle()
+{
+    return QApplication::style()->objectName();
+}
 
+void S_FormMain::setCurrentStyle(QString styleName)
+{
+    if(styleName.isEmpty())
+        return;
+
+    QStyle* style = QStyleFactory::create(styleName);
+    if(style)
+        QApplication::setStyle(style);
+}
+
+// Get - Set <--
 
 void S_FormMain::on_actionAboutQt_triggered()
 {
@@ -348,7 +462,7 @@ QString S_FormMain::selectFolder(const QString& dir, const QString& caption)
 
 void S_FormMain::on_convertPushButton_clicked()
 {
-    if(m_builderThread)
+    if(m_builderThread || m_resamplerThread)
         return;
 
 //    clearMaps();
@@ -356,18 +470,27 @@ void S_FormMain::on_convertPushButton_clicked()
     setProgressText("");
     m_breakConversion = false;
 
+    m_resampleVersionCurrent = getResampleVersion();
+
     m_builderThread = new S_BuilderThread(this, &m_srcTilesMap, &m_dstTilesMap);
     connect(m_builderThread, SIGNAL(finished()), this, SLOT(builderThreadFinished()));
     connect(m_builderThread, SIGNAL(progressTextChanged(QString)), this, SLOT(setProgressText(QString)));
     connect(m_builderThread, SIGNAL(progressBarValueChanged(int)), this, SLOT(setProgressBarValue(int)));
     connect(m_builderThread, SIGNAL(appendLogText(QString)), this, SLOT(appendLogText(QString)));
+    connect(m_builderThread, SIGNAL(conversionCompleted(S_StringVector)), this, SLOT(conversionCompleted(S_StringVector)));
 
     m_builderThread->start();
 }
 
+S_Util::ResampleVersion S_FormMain::getResampleVersionCurrent()
+{
+    return m_resampleVersionCurrent;
+}
+
 void S_FormMain::builderThreadFinished()
 {
-    delete m_builderThread;
+//    delete m_builderThread;
+    m_builderThread->deleteLater();
     m_builderThread = NULL;
 
     clearMaps();
@@ -394,6 +517,32 @@ void S_FormMain::appendLogText(QString logText)
     ui->logPlainTextEdit->appendPlainText(logText);
 
 //    m_app->processEvents();
+}
+
+void S_FormMain::conversionCompleted(S_StringVector infFileNames)
+{
+    if(m_breakConversion)
+        return;
+
+    if(!getResampleDestinationFiles())
+        return;
+
+    m_resamplerThread = new S_ResamplerThread(this);
+    m_resamplerThread->setInfFileNames(infFileNames);
+    connect(m_resamplerThread, SIGNAL(finished()), this, SLOT(resamplerThreadFinished()));
+    connect(m_resamplerThread, SIGNAL(progressTextChanged(QString)), this, SLOT(setProgressText(QString)));
+    connect(m_resamplerThread, SIGNAL(progressBarValueChanged(int)), this, SLOT(setProgressBarValue(int)));
+    connect(m_resamplerThread, SIGNAL(appendLogText(QString)), this, SLOT(appendLogText(QString)));
+    m_resamplerThread->start();
+}
+
+void S_FormMain::resamplerThreadFinished()
+{
+//    ui->logPlainTextEdit->appendPlainText("resamplerThreadFinished");
+
+//    delete m_resamplerThread;
+    m_resamplerThread->deleteLater();
+    m_resamplerThread = NULL;
 }
 
 void S_FormMain::on_breakPushButton_clicked()
@@ -427,9 +576,72 @@ void S_FormMain::on_actionOptions_triggered()
     formOptions.exec();
 }
 
+void S_FormMain::on_actionLanguageEnglish_triggered()
+{
+    setLanguageEnglish();
+}
+
+void S_FormMain::on_actionLanguageRussian_triggered()
+{
+    setLanguageRussian();
+}
+
+void S_FormMain::setLanguageEnglish()
+{
+    setTranslator("");
+}
+
+void S_FormMain::setLanguageRussian()
+{
+    setTranslator(m_localeRussian);
+}
+
+void S_FormMain::setTranslator(QString localeName)
+{
+    foreach (QTranslator* t, m_translators) {
+        m_app->removeTranslator(t);
+        delete t;
+    }
+
+    m_translators.clear();
+
+    m_currentLocaleName = "";
+
+    if(!localeName.isEmpty())
+    {
+        QTranslator* qtTranslator = new QTranslator;
+        if(qtTranslator->load(QLatin1String(":/PSC9X_translations/qtbase_") + localeName))
+        {
+            m_app->installTranslator(qtTranslator);
+            m_translators.append(qtTranslator);
+
+            m_currentLocaleName = localeName;
+        }
+        else
+            delete qtTranslator;
+
+        QTranslator* appTranslator = new QTranslator;
+        if(appTranslator->load(QLatin1String(":/PSC9X_translations/PSC9X_") + localeName))
+        {
+            m_app->installTranslator(appTranslator);
+            m_translators.append(appTranslator);
+
+            m_currentLocaleName = localeName;
+        }
+        else
+            delete appTranslator;
+    }
+
+    bool isLanguageRussian = (localeName == m_localeRussian);
+    bool isLanguageEnglish = !isLanguageRussian;
+
+    ui->actionLanguageRussian->setChecked(isLanguageRussian);
+    ui->actionLanguageEnglish->setChecked(isLanguageEnglish);
+}
+
 void S_FormMain::closeEvent(QCloseEvent *event)
 {
-    if(m_builderThread)
+    if(m_builderThread || m_resamplerThread)
     {
         event->ignore();
         QMessageBox::warning(this, tr("Warning"), tr("Application closing is impossible until termination of conversion process."));
@@ -438,6 +650,30 @@ void S_FormMain::closeEvent(QCloseEvent *event)
     {
         event->accept();
     }
+}
+
+void S_FormMain::changeEvent(QEvent* event)
+{
+    QWidget::changeEvent(event);
+
+    switch (event->type()) {
+    case QEvent::LanguageChange:
+        ui->retranslateUi(this);
+        break;
+    case QEvent::StyleChange:
+        markCurrentStyleAction();
+        break;
+    default:
+        break;
+   }
+}
+
+void S_FormMain::markCurrentStyleAction()
+{
+    QString styleName = getCurrentStyle();
+
+    foreach(QString key, styleActionMap.keys())
+        styleActionMap[key]->setChecked(key.toLower() == styleName);
 }
 
 void S_FormMain::on_actionAboutSquish_triggered()

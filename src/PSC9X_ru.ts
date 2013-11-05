@@ -1,40 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.0" language="ru_RU">
+<TS version="2.1" language="ru_RU">
 <context>
     <name>S_BuilderThread</name>
     <message>
-        <location filename="S_BuilderThread.cpp" line="48"/>
+        <location filename="S_BuilderThread.cpp" line="55"/>
         <source>Conversion started</source>
         <translation type="unfinished">Конвертация начата</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="53"/>
-        <source>Step 1 of 2. Source folder scanning...</source>
-        <translation type="unfinished">Шаг 1 из 2. Сканирование каталога исходников...</translation>
+        <location filename="S_BuilderThread.cpp" line="60"/>
+        <source>Step %1 of %2. Source folder scanning...</source>
+        <oldsource>Step 1 of 2. Source folder scanning...</oldsource>
+        <translation type="unfinished">Шаг %1 из %2. Сканирование каталога исходников...</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="124"/>
+        <location filename="S_BuilderThread.cpp" line="131"/>
         <source>Months for season &quot;%1&quot; is not selected. Season is passed.</source>
         <translation type="unfinished">Месяцы для сезона &quot;%1&quot; не выбраны. Сезон пропущен.</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="228"/>
-        <source>Step 2 of 2. Build images...</source>
-        <translation type="unfinished">Шаг 2 из 2. Построение изображений...</translation>
+        <location filename="S_BuilderThread.cpp" line="237"/>
+        <source>Step %1 of %2. Build images...</source>
+        <oldsource>Step 2 of 2. Build images...</oldsource>
+        <translation type="unfinished">Шаг %1 из %2. Построение изображений...</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="248"/>
+        <location filename="S_BuilderThread.cpp" line="257"/>
         <source>Tile &quot;%1&quot; saved.</source>
         <translation type="unfinished">Тайл &quot;%1&quot; сохранен.</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="259"/>
-        <source>Conversion complete</source>
+        <location filename="S_BuilderThread.cpp" line="268"/>
+        <source>Conversion completed</source>
         <translation type="unfinished">Конвертация завершена</translation>
     </message>
     <message>
-        <location filename="S_BuilderThread.cpp" line="300"/>
+        <location filename="S_BuilderThread.cpp" line="311"/>
         <source>Break.</source>
         <translation type="unfinished">Прерывание.</translation>
     </message>
@@ -120,32 +122,32 @@
 <context>
     <name>S_FlightSimulatorTile</name>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="204"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="207"/>
         <source>Tile &quot;%1&quot; .inf create error.</source>
         <translation type="unfinished">Ошибка создания файла &quot;%1&quot; .inf для тайла.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="238"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="241"/>
         <source>BMP tile &quot;%1&quot; image dimensions is not multiple of 256x256.</source>
         <translation type="unfinished">Размеры BMP тайла &quot;%1&quot; не кратны 256x256.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="244"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="247"/>
         <source>BMP tile &quot;%1&quot; read error: </source>
         <translation type="unfinished">Ошибка чтения BMP тайла &quot;%1&quot;: </translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="284"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="287"/>
         <source>Tile &quot;%1&quot; debug painting begin error. Pass painting.</source>
         <translation type="unfinished">Ошибка начала отладочного рисования тайла &quot;%1&quot;. Пропускаем рисование.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="423"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="426"/>
         <source>Tile &quot;%1&quot; painting begin error.</source>
         <translation type="unfinished">Ошибка начала рисования тайла &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="507"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="510"/>
         <source>Tile &quot;%1&quot; save error.</source>
         <translation type="unfinished">Ошибка сохранения тайла &quot;%1&quot;.</translation>
     </message>
@@ -160,12 +162,14 @@
     </message>
     <message>
         <location filename="S_FormAbout.ui" line="20"/>
-        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.2.1</source>
+        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.3</source>
+        <oldsource>PSC9X - Photo Scenery Converter FS9 to FSX v0.2.1</oldsource>
         <translation type="unfinished"></translation>
     </message>
-    <message utf8="true">
+    <message>
         <location filename="S_FormAbout.ui" line="30"/>
-        <source>© 2011 Sania...</source>
+        <source>© 2011 - 2013 Sania...</source>
+        <oldsource>© 2013 Sania...</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -187,8 +191,8 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="S_FormAboutSquish.ui" line="20"/>
-        <source>This program uses squish library version 1.10 for DXTn images decompression</source>
-        <translation type="unfinished">Данная программа использует библиотеку squish версии 1.10 для декомпрессии DXTn изображений</translation>
+        <source>This program uses squish library version 1.11 for DXTn images decompression</source>
+        <translation type="unfinished">Данная программа использует библиотеку squish версии 1.11 для декомпрессии DXTn изображений</translation>
     </message>
     <message>
         <location filename="S_FormAboutSquish.ui" line="30"/>
@@ -259,65 +263,86 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished">&amp;Файл</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="180"/>
-        <location filename="S_FormMain.ui" line="183"/>
+        <location filename="S_FormMain.ui" line="172"/>
+        <source>&amp;Language</source>
+        <translation type="unfinished">&amp;Язык</translation>
+    </message>
+    <message>
+        <location filename="S_FormMain.ui" line="179"/>
+        <source>&amp;Style</source>
+        <translation type="unfinished">С&amp;тиль</translation>
+    </message>
+    <message>
+        <location filename="S_FormMain.ui" line="194"/>
+        <location filename="S_FormMain.ui" line="197"/>
         <source>About Qt</source>
         <translation type="unfinished">О Qt</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="188"/>
+        <location filename="S_FormMain.ui" line="202"/>
         <source>E&amp;xit</source>
         <translation type="unfinished">В&amp;ыход</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="191"/>
+        <location filename="S_FormMain.ui" line="205"/>
         <source>Exit</source>
         <translation type="unfinished">Выход</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="194"/>
+        <location filename="S_FormMain.ui" line="208"/>
         <source>Ctrl+Q</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="199"/>
-        <location filename="S_FormMain.ui" line="202"/>
+        <location filename="S_FormMain.ui" line="213"/>
+        <location filename="S_FormMain.ui" line="216"/>
         <source>About PSC9X</source>
         <translation type="unfinished">О программе PSC9X</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="215"/>
-        <location filename="S_FormMain.ui" line="218"/>
+        <location filename="S_FormMain.ui" line="229"/>
+        <location filename="S_FormMain.ui" line="232"/>
         <source>About Squish</source>
         <translation type="unfinished">О Squish</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="207"/>
+        <location filename="S_FormMain.ui" line="240"/>
+        <source>&amp;Russian</source>
+        <translation type="unfinished">&amp;Русский</translation>
+    </message>
+    <message>
+        <location filename="S_FormMain.ui" line="248"/>
+        <source>&amp;English</source>
+        <translation type="unfinished">&amp;Английский
+</translation>
+    </message>
+    <message>
+        <location filename="S_FormMain.ui" line="221"/>
         <source>&amp;Options</source>
         <translation type="unfinished">&amp;Опции</translation>
     </message>
     <message>
-        <location filename="S_FormMain.ui" line="210"/>
+        <location filename="S_FormMain.ui" line="224"/>
         <source>Options</source>
         <translation type="unfinished">Опции</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="335"/>
+        <location filename="S_FormMain.cpp" line="422"/>
         <source>Select source folder</source>
         <translation type="unfinished">Выберите директорию исходников</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="340"/>
+        <location filename="S_FormMain.cpp" line="427"/>
         <source>Select destination folder</source>
         <translation type="unfinished">Выберите директорию назначения</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="435"/>
+        <location filename="S_FormMain.cpp" line="614"/>
         <source>Warning</source>
         <translation type="unfinished">Предупреждение</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="435"/>
+        <location filename="S_FormMain.cpp" line="614"/>
         <source>Application closing is impossible until termination of conversion process.</source>
         <translation type="unfinished">Закрытие приложения невозможно до завершения процесса преобразования.</translation>
     </message>
@@ -386,115 +411,177 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="S_FormOptions.ui" line="145"/>
+        <source>Resample destination files</source>
+        <translation type="unfinished">Ресэмплинг файлов назначения</translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="167"/>
+        <source>Resample version:</source>
+        <translation type="unfinished">Версия ресэмплера:</translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="174"/>
+        <source>RTM (10.0.60905.0)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="181"/>
+        <source>SP1A (10.0.61355.0)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="188"/>
+        <source>Xpack (10.0.61637.0)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="S_FormOptions.ui" line="198"/>
         <source>Seasons settings</source>
         <oldsource>Seasons</oldsource>
         <translation type="unfinished">Настройки сезонов</translation>
     </message>
     <message>
-        <location filename="S_FormOptions.cpp" line="29"/>
+        <location filename="S_FormOptions.cpp" line="112"/>
         <source>Month</source>
         <translation type="unfinished">Месяц</translation>
     </message>
     <message>
-        <location filename="S_FormOptions.cpp" line="33"/>
+        <location filename="S_FormOptions.cpp" line="113"/>
         <source>Season</source>
         <translation type="unfinished">Сезон</translation>
     </message>
     <message>
-        <location filename="S_FormOptions.cpp" line="154"/>
+        <location filename="S_FormOptions.cpp" line="242"/>
         <source>Open exclude tiles list file</source>
         <translation type="unfinished">Открыть файл списка тайлов исключений</translation>
     </message>
     <message>
-        <location filename="S_FormOptions.cpp" line="156"/>
+        <location filename="S_FormOptions.cpp" line="244"/>
         <source>Text documents (*.txt)</source>
         <translation type="unfinished">Текстовые документы (*.txt)</translation>
     </message>
 </context>
 <context>
+    <name>S_ResamplerThread</name>
+    <message>
+        <location filename="S_ResamplerThread.cpp" line="34"/>
+        <source>Break.</source>
+        <translation type="unfinished">Прерывание.</translation>
+    </message>
+    <message>
+        <location filename="S_ResamplerThread.cpp" line="42"/>
+        <source>Step %1 of %2. Resampling...</source>
+        <oldsource>Step %1 of %2. Resample...</oldsource>
+        <translation type="unfinished">Шаг %1 из %2. Ресэмплинг...</translation>
+    </message>
+    <message>
+        <location filename="S_ResamplerThread.cpp" line="57"/>
+        <source>Resample version is incorrect.</source>
+        <translation type="unfinished">Версия ресэмплера некорректная.
+</translation>
+    </message>
+    <message>
+        <location filename="S_ResamplerThread.cpp" line="65"/>
+        <source>Temporary file creation error.</source>
+        <translation type="unfinished">Ошибка создания временного файла.</translation>
+    </message>
+    <message>
+        <location filename="S_ResamplerThread.cpp" line="93"/>
+        <source>Resampling started</source>
+        <oldsource>Resample started</oldsource>
+        <translation type="unfinished">Ресэмплинг начат</translation>
+    </message>
+    <message>
+        <location filename="S_ResamplerThread.cpp" line="141"/>
+        <source>Resampling completed</source>
+        <oldsource>Resample completed</oldsource>
+        <translation type="unfinished">Ресэмплинг завершен</translation>
+    </message>
+</context>
+<context>
     <name>S_Util</name>
     <message>
-        <location filename="S_Util.cpp" line="181"/>
+        <location filename="S_Util.cpp" line="192"/>
         <source>January</source>
         <translation type="unfinished">Январь</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="182"/>
+        <location filename="S_Util.cpp" line="193"/>
         <source>February</source>
         <translation type="unfinished">Февраль</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="183"/>
+        <location filename="S_Util.cpp" line="194"/>
         <source>March</source>
         <translation type="unfinished">Март</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="184"/>
+        <location filename="S_Util.cpp" line="195"/>
         <source>April</source>
         <translation type="unfinished">Апрель</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="185"/>
+        <location filename="S_Util.cpp" line="196"/>
         <source>May</source>
         <translation type="unfinished">Май</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="186"/>
+        <location filename="S_Util.cpp" line="197"/>
         <source>June</source>
         <translation type="unfinished">Июнь</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="187"/>
+        <location filename="S_Util.cpp" line="198"/>
         <source>July</source>
         <translation type="unfinished">Июль</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="188"/>
+        <location filename="S_Util.cpp" line="199"/>
         <source>August</source>
         <translation type="unfinished">Август</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="189"/>
+        <location filename="S_Util.cpp" line="200"/>
         <source>September</source>
         <translation type="unfinished">Сентябрь</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="190"/>
+        <location filename="S_Util.cpp" line="201"/>
         <source>October</source>
         <translation type="unfinished">Октябрь</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="191"/>
+        <location filename="S_Util.cpp" line="202"/>
         <source>November</source>
         <translation type="unfinished">Ноябрь</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="192"/>
+        <location filename="S_Util.cpp" line="203"/>
         <source>December</source>
         <translation type="unfinished">Декабрь</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="201"/>
+        <location filename="S_Util.cpp" line="212"/>
         <source>Spring</source>
         <translation type="unfinished">Весна</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="202"/>
+        <location filename="S_Util.cpp" line="213"/>
         <source>Summer</source>
         <translation type="unfinished">Лето</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="203"/>
+        <location filename="S_Util.cpp" line="214"/>
         <source>Fall</source>
         <translation type="unfinished">Осень</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="204"/>
+        <location filename="S_Util.cpp" line="215"/>
         <source>Winter</source>
         <translation type="unfinished">Зима</translation>
     </message>
     <message>
-        <location filename="S_Util.cpp" line="205"/>
+        <location filename="S_Util.cpp" line="216"/>
         <source>Hard winter</source>
         <translation type="unfinished">Снежная зима</translation>
     </message>

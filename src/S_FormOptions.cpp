@@ -23,25 +23,43 @@ S_FormOptions::S_FormOptions(QWidget *parent) :
     ui->drawDebugLabelsCheckBox->setChecked(formMain->getDrawDebugLabels());
     ui->excludeTilesListFileLineEdit->setText(formMain->getExcludeTilesListFile());
 
+    ui->resampleDestinationFilesCheckBox->setChecked(formMain->getResampleDestinationFiles());
+
+    S_Util::ResampleVersion resampleVersion = formMain->getResampleVersion();
+    switch (resampleVersion) {
+    case S_Util::ResampleVersion_RTM:
+        ui->resampleVersionRTMRadioButton->setChecked(true);
+        break;
+    case S_Util::ResampleVersion_SP1A:
+        ui->resampleVersionSP1ARadioButton->setChecked(true);
+        break;
+    case S_Util::ResampleVersion_Xpack:
+        ui->resampleVersionXpackRadioButton->setChecked(true);
+        break;
+    default:
+        break;
+    }
+
     // Seasons - months
     // Header
-    QLabel* header = new QLabel(this);
-    header->setText(tr("Month"));
-    ui->seasonsMonthsLayout->addWidget(header, 0, 0, 2, 1);
+    headerMonth = new QLabel(this);
+    ui->seasonsMonthsLayout->addWidget(headerMonth, 0, 0, 2, 1);
 
-    header = new QLabel(this);
-    header->setText(tr("Season"));
-    ui->seasonsMonthsLayout->addWidget(header, 0, 1, 1, S_Util::SeasonsMap.count(), Qt::AlignHCenter);
+    headerSeason = new QLabel(this);
+    ui->seasonsMonthsLayout->addWidget(headerSeason, 0, 1, 1, S_Util::SeasonsMap.count(), Qt::AlignHCenter);
+
+    QLabel* header;
 
     int column = 1;
     foreach(S_Util::SeasonVariation seasonKey, S_Util::SeasonsMap.keys())
     {
         header = new QLabel(this);
-        header->setText(S_Util::getSeasonTranslation(S_Util::SeasonsMap[seasonKey]));
+        headerSeasonsMap.insert(seasonKey, header);
         ui->seasonsMonthsLayout->addWidget(header, 1, column, Qt::AlignHCenter);
 
         column++;
     }
+
     // Rows
     int row = 2;
     m_signalMapper = new QSignalMapper(this);
@@ -50,7 +68,7 @@ S_FormOptions::S_FormOptions(QWidget *parent) :
         const QString& monthName = S_Util::MonthsMap[monthKey];
 
         header = new QLabel(this);
-        header->setText(S_Util::getMonthTranslation(monthName));
+        headerMonthsMap.insert(monthKey, header);
         ui->seasonsMonthsLayout->addWidget(header, row, 0);
 
         column = 1;
@@ -84,6 +102,38 @@ S_FormOptions::S_FormOptions(QWidget *parent) :
 
     connect(m_signalMapper, SIGNAL(mapped(QObject*)), this, SLOT(seasonsMonthsCheckBoxClicked(QObject*)));
 
+    retranslateUi();
+
+    uiChangeVisible();
+}
+
+void S_FormOptions::retranslateUi()
+{
+    headerMonth->setText(tr("Month"));
+    headerSeason->setText(tr("Season"));
+
+    QLabel* header;
+
+    int column = 1;
+    foreach(S_Util::SeasonVariation seasonKey, S_Util::SeasonsMap.keys())
+    {
+        header = headerSeasonsMap[seasonKey];
+        header->setText(S_Util::getSeasonTranslation(S_Util::SeasonsMap[seasonKey]));
+
+        column++;
+    }
+
+    // Rows
+    int row = 2;
+    foreach(int monthKey, S_Util::MonthsMap.keys())
+    {
+        const QString& monthName = S_Util::MonthsMap[monthKey];
+
+        header = headerMonthsMap[monthKey];
+        header->setText(S_Util::getMonthTranslation(monthName));
+
+        row++;
+    }
 
 }
 
@@ -91,6 +141,32 @@ S_FormOptions::~S_FormOptions()
 {
     delete ui;
 }
+
+void S_FormOptions::changeEvent(QEvent* event)
+{
+    QWidget::changeEvent(event);
+
+    switch (event->type()) {
+    case QEvent::LanguageChange:
+        ui->retranslateUi(this);
+        retranslateUi();
+        break;
+    default:
+        break;
+   }
+}
+
+//void S_FormOptions::on_pushButtonR_clicked()
+//{
+//    S_FormMain* formMain = (S_FormMain*)parent();
+//    formMain->setLanguageRussian();
+//}
+
+//void S_FormOptions::on_pushButtonE_clicked()
+//{
+//    S_FormMain* formMain = (S_FormMain*)parent();
+//    formMain->setLanguageEnglish();
+//}
 
 void S_FormOptions::accept()
 {
@@ -104,6 +180,18 @@ void S_FormOptions::accept()
 
     formMain->setDrawDebugLabels(ui->drawDebugLabelsCheckBox->isChecked());
     formMain->setExcludeTilesListFile(ui->excludeTilesListFileLineEdit->text());
+
+    formMain->setResampleDestinationFiles(ui->resampleDestinationFilesCheckBox->isChecked());
+
+    S_Util::ResampleVersion resampleVersion = S_Util::ResampleVersion_Invalid;
+    if(ui->resampleVersionRTMRadioButton->isChecked())
+        resampleVersion = S_Util::ResampleVersion_RTM;
+    else if(ui->resampleVersionSP1ARadioButton->isChecked())
+        resampleVersion = S_Util::ResampleVersion_SP1A;
+    else if(ui->resampleVersionXpackRadioButton->isChecked())
+        resampleVersion = S_Util::ResampleVersion_Xpack;
+
+    formMain->setResampleVersion(resampleVersion);
 
     foreach(S_Util::SeasonVariation seasonKey, S_Util::SeasonsMap.keys())
     {
@@ -167,4 +255,14 @@ void S_FormOptions::seasonsMonthsCheckBoxClicked(QObject* object)
         foreach(S_Util::SeasonVariation season, checkBoxesMap.keys())
             if(season != signalMapperObject->Season && checkBoxesMap[season]->checkState() == Qt::Checked)
                 checkBoxesMap[season]->setCheckState(Qt::Unchecked);
+}
+
+void S_FormOptions::on_resampleDestinationFilesCheckBox_clicked()
+{
+    uiChangeVisible();
+}
+
+void S_FormOptions::uiChangeVisible()
+{
+    ui->resampleVersionWidget->setEnabled(ui->resampleDestinationFilesCheckBox->isChecked());
 }

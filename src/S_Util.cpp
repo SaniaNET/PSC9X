@@ -174,6 +174,17 @@ QMap<QString, S_Util::SeasonVariation> S_Util::getSeasonsVariationsNamesMap()
     return value;
 }
 
+QMap<QString, S_Util::ResampleVersion> S_Util::getResampleVersionMap()
+{
+    QMap<QString, ResampleVersion> value;
+
+    value.insert("RTM", ResampleVersion_RTM);
+    value.insert("SP1A", ResampleVersion_SP1A);
+    value.insert("Xpack", ResampleVersion_Xpack);
+
+    return value;
+}
+
 
 const S_IntStringMap S_Util::MonthsMap = S_Util::getMonthsMap();
 
@@ -211,3 +222,5 @@ const S_StringIntMap S_Util::m_seasonsTranslationsIndexMap = S_Util::getSeasonsT
 const QVector<S_Util::SeasonVariation> S_Util::SeasonsVariations = S_Util::getSeasonsVariations();
 
 const QMap<QString, S_Util::SeasonVariation> S_Util::SeasonsVariationsNamesMap = S_Util::getSeasonsVariationsNamesMap();
+
+const QMap<QString, S_Util::ResampleVersion> S_Util::ResampleVersionMap = S_Util::getResampleVersionMap();

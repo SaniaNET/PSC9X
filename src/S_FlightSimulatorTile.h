@@ -61,7 +61,7 @@ public:
     QString getTileName();
     QString getFileName(const S_Util::SeasonVariation seasonVariation);
 
-    bool saveDestinationTile(S_BuilderThread* builderThread, S_FlightSimulatorTileParameters& parameters);
+    bool saveDestinationTile(S_BuilderThread* builderThread, S_FlightSimulatorTileParameters& parameters, S_StringVector& infFileNames);
     S_Image getImage(S_BuilderThread* builderThread, S_FlightSimulatorTileParameters& parameters, S_FlightSimulatorTileInternalParameters& internalParameters);
     void saveImage(S_BuilderThread* builderThread, S_FlightSimulatorTileInternalParameters& internalParameters, S_Image& image);
 

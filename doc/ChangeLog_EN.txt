@@ -1,6 +1,11 @@
 PSC9X - Photo Scenery Converter FS9 to FSX
 ==========================================
 
+Version 0.3 (05.11.2013)
+- Added possibility of resampling of intermediate files
+- Added possibility of dynamic switching of language and style of program interface
+- The program was rebuilt as a standalone executable file
+
 Version 0.2.1 (22.06.2011)
 - Added possibility of conversion of the photosceneries containing 8-bit BMP-tiles
 - The error because of which the vertical reflection of initial tiles option didn't work is corrected

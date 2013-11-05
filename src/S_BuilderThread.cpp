@@ -32,11 +32,18 @@ S_BuilderThread::S_BuilderThread(QObject* parent, S_FlightSimulatorTileMap* srcT
     m_drawDebugLabels = mainForm->getDrawDebugLabels();
     m_excludeTilesListFile = mainForm->getExcludeTilesListFile();
 
+    m_resampleDestinationFiles = mainForm->getResampleDestinationFiles();
+
     foreach(S_Util::SeasonVariation season, S_Util::SeasonsMap.keys())
         m_seasonsMonths[season] = mainForm->getSeasonMonths(season);
 
     m_mainFormMutex = mainForm->getMainFormMutex();
     m_breakConversionPointer = mainForm->getBreakConversionPointer();
+}
+
+S_BuilderThread::~S_BuilderThread()
+{
+//    wait();
 }
 
 void S_BuilderThread::run()
@@ -50,7 +57,7 @@ void S_BuilderThread::run()
     m_totalTilesCount = 0;
 
     emit progressBarValueChanged(0);
-    emit progressTextChanged(tr("Step 1 of 2. Source folder scanning..."));
+    emit progressTextChanged(tr("Step %1 of %2. Source folder scanning...").arg(1).arg(m_resampleDestinationFiles?3:2));
 
     // 0. Read excludes
     QStringList excludeTilesList;
@@ -221,11 +228,13 @@ void S_BuilderThread::run()
         return;
     }
 
+    S_StringVector infFileNames;
+
     // 3. Build images
     { // Block
         m_currentTilesCount = 0;
         emit progressBarValueChanged(0);
-        emit progressTextChanged(tr("Step 2 of 2. Build images..."));
+        emit progressTextChanged(tr("Step %1 of %2. Build images...").arg(2).arg(m_resampleDestinationFiles?3:2));
 
         S_FlightSimulatorTileParameters parameters;
         foreach(S_FlightSimulatorTile *tile, *m_dstTilesMap)
@@ -243,7 +252,7 @@ void S_BuilderThread::run()
             parameters.drawDebugLabels = m_drawDebugLabels;
             parameters.verticalMirrorSourceTiles = m_verticalMirrorSourceTiles;
 
-            if(tile->saveDestinationTile(this, parameters))
+            if(tile->saveDestinationTile(this, parameters, infFileNames))
             {
                 emit appendLogText(tr("Tile \"%1\" saved.").arg(tile->getTileName()));
             }
@@ -256,9 +265,11 @@ void S_BuilderThread::run()
         return;
     }
 
-    emit appendLogText(tr("Conversion complete") + ": " + QTime::currentTime().toString());
+    emit appendLogText(tr("Conversion completed") + ": " + QTime::currentTime().toString());
     emit progressBarValueChanged(0);
     emit progressTextChanged("");
+
+    emit conversionCompleted(infFileNames);
 }
 
 int S_BuilderThread::getTotalTilesCount()

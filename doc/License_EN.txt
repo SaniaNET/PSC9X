@@ -4,6 +4,8 @@ Please, read the following software license agreement before usage of software "
 
 Software "Photo Scenery Converter FS9 to FSX" can be spread free of charge, under condition of saving in an invariable type of the distribution kit, without written resolution of the owner of the copyright. You can't alter, lease, sell and modify the present software. Any similar not authorized usage of the software attracts immediate and automatic cancellation of the present license and can become agree a prosecution subject of the criminal and/or civil legislation.
 
+This software is comes with the built-in resample.exe  utility from the Microsoft Flight Simulator X SDK. You can use the corresponding option in program settings, only if you have the corresponding rights to use Microsoft Flight Simulator X SDK.
+
 Restriction under guarantee certificates
 
 This software and accompanying files are given "as is" and without warranties on maintenance or other warranties expressed or implied. The warranty of commodity value or suitability for a definite purpose isn't given. The user takes up entirely the risk connected to usage of the program. The author doesn't carry responsibility for any, any consequences, the direct and indirect, special and other damage caused by this software, (including, without restrictions, losses from loss of profit on business, business interruption, loss of the business information or other financial loss).

@@ -1,10 +1,10 @@
-PSC9X - Photo Scenery Converter FS9 to FSX v0.2.1
-=================================================
+PSC9X - Photo Scenery Converter FS9 to FSX v0.3
+===============================================
 
 The utility "Photo Scenery Converter FS9 to FSX" is intended for conversion of the photosceneries created initially for FS9 to the native FSX format.
 Usage of the given utility increases load time speed of the scenery and increases loading speed textures during flight. Problem of black edges of coast lines are solved after conversion.
 
-For usage of the given utility it is necessary installed FSX SDK, or, at least, the utility resample.exe from its set.
+For usage of the given utility it is necessary installed FSX SDK, or, at least, the utility resample.exe from its set. There is a possibility of a resampling with use of the built-in resample.exe utility.
 
 Restrictions of the given version:
 ----------------------------------
@@ -25,7 +25,7 @@ The operating instruction:
 4. Specify the desirable size of the output photoscenery; the size is measured in QMID (LOD+2), by default 10;
 5. Specify compression quality of the output photoscenery (100 - the highest quality, but the greatest size of the scenery);
 6. Push button "Convert" and wait the conversion terminations;
-7. After the conversion termination pass in the assignment directory, select all received .inf-files and a method drag&drop transfer to the resample.exe file, being in subdirectory Terrain SDK installed FSX SDK, and wait the terminations of compile process of fragments of the scenery;
+7. After the conversion termination pass in the assignment directory, select all received .inf-files and a method drag&drop transfer to the resample.exe file, being in subdirectory Terrain SDK installed FSX SDK, and wait the terminations of compile process of fragments of the scenery. This step can be executed automatically if the corresponding option is marked in program settings;
 8. Delete (or save in the separate directory for the subsequent recovery of the initial version) the files which names consist of 15 digits and ends on Su.bmp (*Su.bmp), Fa.bmp, Wi.bmp, Hw.bmp, Sp.bmp, Lm.bmp from the directory selected from step 1;
 9. Delete (or save in the separate directory for the subsequent recovery of the initial version) files of a binding of the photoscenery (for scenery France VFR it is the files beginning on "img _" (img_*.bgl)) from the appropriate directory "Scenery" (for example FSX_ROOT\Addon Scenery\FlightAlpesNordBP\Scenery in case of conversion of scenery FlightAlpes Nord);
 10. In the directory specified in step 9 place the bgl-files received in the directory of assignment after step 7;
@@ -37,4 +37,4 @@ PS: Sorry for my english
 
 http://sansim.cz.cc
 
-(c) 2011 Sania...
+(c) 2011-2013 Sania...

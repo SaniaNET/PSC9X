@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/PSC9X_translations">
+        <file alias="qtbase_ru">qtbase_ru.qm</file>
+        <file alias="PSC9X_ru">PSC9X_ru.qm</file>
+    </qresource>
+    <qresource prefix="/PSC9X_Resample">
+        <file alias="RTM">Resample/10.0.60905.0_RTM/resample.exe</file>
+        <file alias="SP1A">Resample/10.0.61355.0_SP1A/resample.exe</file>
+        <file alias="Xpack">Resample/10.0.61637.0_Xpack/resample.exe</file>
+    </qresource>
+</RCC>

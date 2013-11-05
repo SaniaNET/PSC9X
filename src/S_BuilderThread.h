@@ -14,6 +14,7 @@ class S_BuilderThread : public QThread
 public:
     explicit S_BuilderThread(QObject* parent, S_FlightSimulatorTileMap* srcTilesMap, S_FlightSimulatorTileMap* dstTilesMap);
     void run();
+    ~S_BuilderThread();
 
     int getTotalTilesCount();
     int getCurrentTilesCount();
@@ -43,6 +44,8 @@ private:
     bool m_drawDebugLabels;
     QString m_excludeTilesListFile;
 
+    bool m_resampleDestinationFiles;
+
     quint64 m_totalTilesCount;
     quint64 m_currentTilesCount;
 
@@ -55,6 +58,7 @@ signals:
     void progressTextChanged(QString progressText);
     void progressBarValueChanged(int value);
     void appendLogText(QString logText);
+    void conversionCompleted(S_StringVector infFileNames);
 
 public slots:
 

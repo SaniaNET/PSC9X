@@ -13,6 +13,8 @@ typedef QMap<QString, int> S_StringIntMap;
 
 typedef QVector<int> S_IntVector;
 
+typedef QVector<QString> S_StringVector;
+
 class S_Util : public QObject
 {
     Q_OBJECT
@@ -27,6 +29,13 @@ public:
         SeasonVariation_LightMap
     };
 
+    enum ResampleVersion {
+        ResampleVersion_Invalid,
+        ResampleVersion_RTM,
+        ResampleVersion_SP1A,
+        ResampleVersion_Xpack
+    };
+
     explicit S_Util(QObject *parent = 0);
 
     static const S_IntStringMap MonthsMap;
@@ -36,6 +45,8 @@ public:
     static const QVector<SeasonVariation> SeasonsVariations;
 
     static const QMap<QString, SeasonVariation> SeasonsVariationsNamesMap;
+
+    static const QMap<QString, ResampleVersion> ResampleVersionMap;
 
     static S_IntVector getMonthsVector(const QString& monthsString);
     static QString getMonthsString(const S_IntVector& monthsVector);
@@ -61,6 +72,8 @@ private:
     static QVector<SeasonVariation> getSeasonsVariations();
 
     static QMap<QString, SeasonVariation> getSeasonsVariationsNamesMap();
+
+    static QMap<QString, ResampleVersion> getResampleVersionMap();
 
 signals:
 

@@ -105,7 +105,7 @@ QString S_FlightSimulatorTile::getFileName(const S_Util::SeasonVariation seasonV
     return (m_fileNames.contains(seasonVariation) ? m_fileNames[seasonVariation] : QString());
 }
 
-bool S_FlightSimulatorTile::saveDestinationTile(S_BuilderThread* builderThread, S_FlightSimulatorTileParameters& parameters)
+bool S_FlightSimulatorTile::saveDestinationTile(S_BuilderThread* builderThread, S_FlightSimulatorTileParameters& parameters, S_StringVector& infFileNames)
 {
     QString sourceImagesFolderName = "Source";
 
@@ -153,7 +153,8 @@ bool S_FlightSimulatorTile::saveDestinationTile(S_BuilderThread* builderThread, 
         // save .inf's
         QString destBaseFileName = m_tileName + "_" + QString::number(13 + imageSizeMultiplicity);
 
-        QFile infFile(parameters.destinationFolder + destBaseFileName + ".inf");
+        QString infFileName = parameters.destinationFolder + destBaseFileName + ".inf";
+        QFile infFile(infFileName);
         if (infFile.open(QFile::WriteOnly | QFile::Truncate | QFile::Text))
         {
             QTextStream infFileStream(&infFile);
@@ -198,6 +199,8 @@ bool S_FlightSimulatorTile::saveDestinationTile(S_BuilderThread* builderThread, 
             infFileStream.flush();
 
             infFile.close();
+
+            infFileNames.append(infFileName);
         }
         else
         {

@@ -17,11 +17,11 @@ public:
 
     bool isNull();
     const QImage getImage() const;
-    const bool isImageOpaque() const;
-    const bool isImageTransparent() const;
-    const bool isImageSizeMultiple() const;
-    const int getImageSizeMultiplicity() const;
-    const bool isImageSaved() const;
+    bool isImageOpaque() const;
+    bool isImageTransparent() const;
+    bool isImageSizeMultiple() const;
+    int getImageSizeMultiplicity() const;
+    bool isImageSaved() const;
     const S_IntVector getSeasonMonths() const;
     void setSeasonMonths(const S_IntVector& seasonMonths);
     QImage* getImagePointer();

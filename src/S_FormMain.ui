@@ -167,7 +167,21 @@
     <property name="title">
      <string>&amp;File</string>
     </property>
+    <widget class="QMenu" name="menu_File_Language">
+     <property name="title">
+      <string>&amp;Language</string>
+     </property>
+     <addaction name="actionLanguageRussian"/>
+     <addaction name="actionLanguageEnglish"/>
+    </widget>
+    <widget class="QMenu" name="menu_File_Style">
+     <property name="title">
+      <string>&amp;Style</string>
+     </property>
+    </widget>
     <addaction name="actionOptions"/>
+    <addaction name="menu_File_Language"/>
+    <addaction name="menu_File_Style"/>
     <addaction name="separator"/>
     <addaction name="actionExit"/>
    </widget>
@@ -218,8 +232,36 @@
     <string>About Squish</string>
    </property>
   </action>
+  <action name="actionLanguageRussian">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>&amp;Russian</string>
+   </property>
+  </action>
+  <action name="actionLanguageEnglish">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>&amp;English</string>
+   </property>
+  </action>
  </widget>
  <layoutdefault spacing="6" margin="11"/>
+ <tabstops>
+  <tabstop>sourceFolderLineEdit</tabstop>
+  <tabstop>sourceFolderToolButton</tabstop>
+  <tabstop>destinationFolderLineEdit</tabstop>
+  <tabstop>destinationFolderToolButton</tabstop>
+  <tabstop>bglQmidLevelSpinBox</tabstop>
+  <tabstop>compressionQualitySpinBox</tabstop>
+  <tabstop>convertPushButton</tabstop>
+  <tabstop>breakPushButton</tabstop>
+  <tabstop>clearLogPushButton</tabstop>
+  <tabstop>logPlainTextEdit</tabstop>
+ </tabstops>
  <resources/>
  <connections>
   <connection>
@@ -229,12 +271,12 @@
    <slot>clear()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>197</x>
-     <y>125</y>
+     <x>439</x>
+     <y>205</y>
     </hint>
     <hint type="destinationlabel">
-     <x>197</x>
-     <y>179</y>
+     <x>206</x>
+     <y>290</y>
     </hint>
    </hints>
   </connection>

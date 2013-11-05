@@ -118,27 +118,27 @@ const QImage S_Image::getImage() const
     return m_image;
 }
 
-const bool S_Image::isImageOpaque() const
+bool S_Image::isImageOpaque() const
 {
     return m_imageIsOpaque;
 }
 
-const bool S_Image::isImageTransparent() const
+bool S_Image::isImageTransparent() const
 {
     return m_imageIsTransparent;
 }
 
-const bool S_Image::isImageSizeMultiple() const
+bool S_Image::isImageSizeMultiple() const
 {
     return m_imageSizeIsMultiple;
 }
 
-const int S_Image::getImageSizeMultiplicity() const
+int S_Image::getImageSizeMultiplicity() const
 {
     return m_imageSizeMultiplicity;
 }
 
-const bool S_Image::isImageSaved() const
+bool S_Image::isImageSaved() const
 {
     return m_imageIsSaved;
 }

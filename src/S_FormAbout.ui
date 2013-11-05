@@ -17,7 +17,7 @@
    <item>
     <widget class="QLabel" name="nameLabel">
      <property name="text">
-      <string>PSC9X - Photo Scenery Converter FS9 to FSX v0.2.1</string>
+      <string>PSC9X - Photo Scenery Converter FS9 to FSX v0.3</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
@@ -27,7 +27,7 @@
    <item>
     <widget class="QLabel" name="copyrightLabel">
      <property name="text">
-      <string>© 2011 Sania...</string>
+      <string>© 2011 - 2013 Sania...</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
@@ -63,6 +63,9 @@ p, li { white-space: pre-wrap; }
    </item>
   </layout>
  </widget>
+ <tabstops>
+  <tabstop>buttonBox</tabstop>
+ </tabstops>
  <resources/>
  <connections>
   <connection>

@@ -6,14 +6,14 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>500</width>
-    <height>400</height>
+    <width>550</width>
+    <height>340</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Options</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout_2">
+  <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QCheckBox" name="passCompletelyTransparentTilesCheckBox">
      <property name="text">
@@ -140,11 +140,64 @@
     </widget>
    </item>
    <item>
+    <widget class="QCheckBox" name="resampleDestinationFilesCheckBox">
+     <property name="text">
+      <string>Resample destination files</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="resampleVersionWidget" native="true">
+     <layout class="QHBoxLayout" name="resampleVersionWidgetLayout">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="resampleVersionLabel">
+        <property name="text">
+         <string>Resample version:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="resampleVersionRTMRadioButton">
+        <property name="text">
+         <string>RTM (10.0.60905.0)</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="resampleVersionSP1ARadioButton">
+        <property name="text">
+         <string>SP1A (10.0.61355.0)</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="resampleVersionXpackRadioButton">
+        <property name="text">
+         <string>Xpack (10.0.61637.0)</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="seasonsMonthsGroupBox">
      <property name="title">
       <string>Seasons settings</string>
      </property>
-     <layout class="QVBoxLayout" name="verticalLayout">
+     <layout class="QVBoxLayout" name="seasonsMonthsGroupBoxLayout">
       <item>
        <layout class="QGridLayout" name="seasonsMonthsLayout"/>
       </item>
@@ -176,6 +229,23 @@
    </item>
   </layout>
  </widget>
+ <tabstops>
+  <tabstop>passCompletelyTransparentTilesCheckBox</tabstop>
+  <tabstop>passBrokenTilesCheckBox</tabstop>
+  <tabstop>singleDestinationImageCheckBox</tabstop>
+  <tabstop>verticalMirrorSourceTilesCheckBox</tabstop>
+  <tabstop>imageMaxSizeMultiplicityMinusToolButton</tabstop>
+  <tabstop>imageMaxSizeMultiplicityPlusToolButton</tabstop>
+  <tabstop>excludeTilesListFileLineEdit</tabstop>
+  <tabstop>excludeTilesListFileToolButton</tabstop>
+  <tabstop>excludeTilesListFileClearToolButton</tabstop>
+  <tabstop>drawDebugLabelsCheckBox</tabstop>
+  <tabstop>resampleDestinationFilesCheckBox</tabstop>
+  <tabstop>resampleVersionRTMRadioButton</tabstop>
+  <tabstop>resampleVersionSP1ARadioButton</tabstop>
+  <tabstop>resampleVersionXpackRadioButton</tabstop>
+  <tabstop>buttonBox</tabstop>
+ </tabstops>
  <resources/>
  <connections>
   <connection>
