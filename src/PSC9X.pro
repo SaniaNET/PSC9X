@@ -4,9 +4,10 @@
 #
 #-------------------------------------------------
 
-QT       += core gui
+QT += core gui
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
+greaterThan(QT_MAJOR_VERSION, 5): QT += core5compat
 
 TARGET = PSC9X
 TEMPLATE = app
@@ -47,16 +48,11 @@ FORMS    += \
 TRANSLATIONS = PSC9X_ru.ts
 
 win32: LIBS += -L$$PWD/../../squish/lib/ -lsquish
-#win32: LIBS += -L$$PWD/../../Boost/lib/ -lboost_regex-mgw48-mt-s-1_54
 
 INCLUDEPATH += $$PWD/../../squish/include
 DEPENDPATH += $$PWD/../../squish/include
 
-#INCLUDEPATH += $$PWD/../../Boost/include/boost-1_54
-#DEPENDPATH += $$PWD/../../Boost/include/boost-1_54
-
 win32: PRE_TARGETDEPS += $$PWD/../../squish/lib/squish.lib
-#win32: PRE_TARGETDEPS += $$PWD/../../Boost/lib/libboost_regex-mgw48-mt-s-1_54.a
 
 RESOURCES += \
     PSC9X.qrc
@@ -66,6 +62,4 @@ OTHER_FILES += \
 
 QMAKE_LFLAGS += -static
 
-QTPLUGIN += qtiff
-
-#win32: LIBS += -L$$PWD/../../Qt_5.2_Static/plugins/imageformats -lqtiff
+QTPLUGIN += Qt6::QTiffPlugin

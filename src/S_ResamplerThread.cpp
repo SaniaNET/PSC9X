@@ -105,8 +105,7 @@ void S_ResamplerThread::run()
         m_process->setProcessChannelMode(QProcess::MergedChannels);
         m_process->setStandardOutputFile(m_processFileName);
         connect(m_process, SIGNAL(finished(int, QProcess::ExitStatus)), this, SLOT(processFinished()));
-        connect(m_process, SIGNAL(error(QProcess::ProcessError)), this, SLOT(processError(QProcess::ProcessError)));
-//        connect(m_process, SIGNAL(error(QProcess::ProcessError)), this, SLOT(processFinished()));
+        connect(m_process, SIGNAL(errorOccurred(QProcess::ProcessError)), this, SLOT(processError(QProcess::ProcessError)));
 
         m_processFilePos = 0;
 //        m_process->start("C:\\Devel\\Projects\\_FSX\\texture1\\resample.exe", QStringList() << infFileName);

@@ -158,7 +158,8 @@ bool S_FlightSimulatorTile::saveDestinationTile(S_BuilderThread* builderThread, 
         if (infFile.open(QFile::WriteOnly | QFile::Truncate | QFile::Text))
         {
             QTextStream infFileStream(&infFile);
-            infFileStream.setCodec("Windows-1251");
+//            infFileStream.setCodec("Windows-1251");
+            infFileStream.setEncoding(QStringConverter::System);
 
             bool moreThanOneImage = (destinationImages.count() > 1);
             if(moreThanOneImage)

@@ -13,6 +13,7 @@
 #include <QLocale>
 
 #include <QStyleFactory>
+#include <QStyle>
 
 S_FormMain::S_FormMain(QApplication* app, QWidget *parent) :
     QMainWindow(parent),
@@ -81,7 +82,7 @@ S_FormMain::S_FormMain(QApplication* app, QWidget *parent) :
         ui->menu_File_Style->addAction(styleAction);
     }
 
-    connect(m_styleActionSignalMapper, SIGNAL(mapped(QObject*)), this, SLOT(actionStyleTiggered(QObject*)));
+    connect(m_styleActionSignalMapper, SIGNAL(mappedObject(QObject*)), this, SLOT(actionStyleTiggered(QObject*)));
 
     markCurrentStyleAction();
 }

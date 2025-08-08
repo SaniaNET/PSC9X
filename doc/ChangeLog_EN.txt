@@ -1,6 +1,9 @@
 PSC9X - Photo Scenery Converter FS9 to FSX
 ==========================================
 
+Version 0.3.1 (07.08.2025)
+- There are no changes, the program was simply rebuilt using Qt 6.9
+
 Version 0.3 (05.11.2013)
 - Added possibility of resampling of intermediate files
 - Added possibility of dynamic switching of language and style of program interface

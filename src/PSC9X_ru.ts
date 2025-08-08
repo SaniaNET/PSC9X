@@ -122,32 +122,32 @@
 <context>
     <name>S_FlightSimulatorTile</name>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="207"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="208"/>
         <source>Tile &quot;%1&quot; .inf create error.</source>
         <translation type="unfinished">Ошибка создания файла &quot;%1&quot; .inf для тайла.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="241"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="242"/>
         <source>BMP tile &quot;%1&quot; image dimensions is not multiple of 256x256.</source>
         <translation type="unfinished">Размеры BMP тайла &quot;%1&quot; не кратны 256x256.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="247"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="248"/>
         <source>BMP tile &quot;%1&quot; read error: </source>
         <translation type="unfinished">Ошибка чтения BMP тайла &quot;%1&quot;: </translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="287"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="288"/>
         <source>Tile &quot;%1&quot; debug painting begin error. Pass painting.</source>
         <translation type="unfinished">Ошибка начала отладочного рисования тайла &quot;%1&quot;. Пропускаем рисование.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="426"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="427"/>
         <source>Tile &quot;%1&quot; painting begin error.</source>
         <translation type="unfinished">Ошибка начала рисования тайла &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="S_FlightSimulatorTile.cpp" line="510"/>
+        <location filename="S_FlightSimulatorTile.cpp" line="511"/>
         <source>Tile &quot;%1&quot; save error.</source>
         <translation type="unfinished">Ошибка сохранения тайла &quot;%1&quot;.</translation>
     </message>
@@ -162,14 +162,14 @@
     </message>
     <message>
         <location filename="S_FormAbout.ui" line="20"/>
-        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.3</source>
-        <oldsource>PSC9X - Photo Scenery Converter FS9 to FSX v0.2.1</oldsource>
+        <source>PSC9X - Photo Scenery Converter FS9 to FSX v0.3.1</source>
+        <oldsource>PSC9X - Photo Scenery Converter FS9 to FSX v0.3</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="S_FormAbout.ui" line="30"/>
-        <source>© 2011 - 2013 Sania...</source>
-        <oldsource>© 2013 Sania...</oldsource>
+        <source>© 2011 - 2025 Sania...</source>
+        <oldsource>© 2011 - 2013 Sania...</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -178,7 +178,12 @@
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;MS Shell Dlg 2&apos;; font-size:8.25pt; font-weight:400; font-style:normal;&quot;&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;http://sansim.cz.cc&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;http://sansim.cz.cc&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://github.com/SaniaNET/PSC9X/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;https://github.com/SaniaNET/PSC9X/&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <oldsource>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;MS Shell Dlg 2&apos;; font-size:8.25pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;http://sansim.cz.cc&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;http://sansim.cz.cc&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</oldsource>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -327,22 +332,22 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished">Опции</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="422"/>
+        <location filename="S_FormMain.cpp" line="450"/>
         <source>Select source folder</source>
         <translation type="unfinished">Выберите директорию исходников</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="427"/>
+        <location filename="S_FormMain.cpp" line="455"/>
         <source>Select destination folder</source>
         <translation type="unfinished">Выберите директорию назначения</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="614"/>
+        <location filename="S_FormMain.cpp" line="648"/>
         <source>Warning</source>
         <translation type="unfinished">Предупреждение</translation>
     </message>
     <message>
-        <location filename="S_FormMain.cpp" line="614"/>
+        <location filename="S_FormMain.cpp" line="648"/>
         <source>Application closing is impossible until termination of conversion process.</source>
         <translation type="unfinished">Закрытие приложения невозможно до завершения процесса преобразования.</translation>
     </message>
@@ -492,7 +497,7 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished">Ресэмплинг начат</translation>
     </message>
     <message>
-        <location filename="S_ResamplerThread.cpp" line="141"/>
+        <location filename="S_ResamplerThread.cpp" line="143"/>
         <source>Resampling completed</source>
         <oldsource>Resample completed</oldsource>
         <translation type="unfinished">Ресэмплинг завершен</translation>

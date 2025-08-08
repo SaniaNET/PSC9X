@@ -100,7 +100,7 @@ S_FormOptions::S_FormOptions(QWidget *parent) :
             m_checkBoxesMaps[S_Util::MonthsMap[monthKey]][seasonKey]->setCheckState(Qt::Checked);
     }
 
-    connect(m_signalMapper, SIGNAL(mapped(QObject*)), this, SLOT(seasonsMonthsCheckBoxClicked(QObject*)));
+    connect(m_signalMapper, SIGNAL(mappedObject(QObject*)), this, SLOT(seasonsMonthsCheckBoxClicked(QObject*)));
 
     retranslateUi();
 
